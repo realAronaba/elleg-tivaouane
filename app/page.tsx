@@ -70,8 +70,8 @@ export default async function HomePage() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src="/images/accueil.jpg"
-            alt="Place communautaire animée à Tivaouane"
-            className="w-full h-72 object-cover rounded-lg border border-light-primary-container bg-light-primary-container"
+            alt="Tivaouane demain : rue arborée, panneaux solaires et la grande mosquée en arrière-plan"
+            className="w-full h-72 lg:h-80 object-cover object-top rounded-lg border border-light-primary-container bg-light-primary-container"
           />
           <p className="font-body text-body-sm text-light-inverse-primary">
             <Link href="/relais" className="underline">Relais physiques</Link> disponibles dans les quartiers pilotes pour l’accompagnement hors ligne.
