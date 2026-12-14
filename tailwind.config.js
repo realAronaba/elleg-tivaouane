@@ -1,6 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  content: ['./dist/**/*.html'],
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   plugins: [require('@tailwindcss/forms'), require('@tailwindcss/container-queries')],
   darkMode: 'class',
   theme: {

@@ -1,25 +1,30 @@
-# ËLLËG Tivaouane 2035+ — site web
+# ËLLËG Tivaouane — application web
 
-Site statique construit à partir des exports Google Stitch.
+Application Next.js + PostgreSQL issue des maquettes Google Stitch (`design/stitch/`) et du cahier des charges V3.
+Les parties liées au Lab / « Réaliser » ont été retirées.
 
-## Structure
-- `src/pages/<rubrique>/<Fichier>.html` : exports Stitch bruts (ne pas modifier à la main, remplacer par un nouvel export).
-- `src/assets/` : logo, favicon.
-- `build.mjs` : transforme les exports (CSS Tailwind compilé au lieu du CDN, vrai logo, menu mobile, liens propres `/citoyen/`, `/academy/`…).
-- `DESIGN.md` : design system ËLLËG.
+## Espaces
+- **Citoyen** (`/citoyen`) : dépôt d'idées sans compte (charte obligatoire, référence `CIT-xxx`), soutiens, commentaires, statuts et réponses motivées.
+- **Academy** (`/academy`) : catalogue de formations, inscription (code `ACA-xxxxxx`), leçons, quiz, auto-évaluation, attestation imprimable.
+- **Services** (`/services`) : fiches démarches avec recherche plein texte.
+- **Opportunités** (`/opportunites`) : stages, emplois, appels, événements, filtres et dates limites.
+- **Cap sur Demain** (`/cap-sur-demain`) : réflexions et propositions par thème, synthèses.
+- Transversal : `/recherche`, `/mon-suivi`, `/signaler`, `/charte`, `/relais`, `/donnees`.
+- **Back-office** (`/admin`) : modération, grille de qualification (8 critères), décisions publiques, gestion des contenus, inscriptions, signalements, indicateurs, exports CSV, journal, comptes et rôles (admin, modérateur, animateur, pédagogique, référent).
 
-## Commandes
+## Installation locale
+Prérequis : Node.js 20+ et PostgreSQL avec une base `elleg_tivaouane`.
+
 ```bash
+cp .env.example .env      # puis renseigner les identifiants PostgreSQL (fichier ignoré par git)
 npm install
-npm run build   # génère dist/
-npm run serve   # aperçu local sur http://localhost:4173
+npm run db:setup          # migrations + données de démonstration ; affiche le mot de passe admin@elleg.local
+npm run dev               # http://localhost:3000
 ```
 
-## Mettre à jour une page depuis Stitch
+Créer un autre compte équipe :
 ```bash
-node import-stitch.mjs chemin/vers/code.html   # range l'export dans la bonne rubrique
-npm run build
+npm run admin:create -- prenom@exemple.sn "Prénom Nom" "mot-de-passe-long" moderateur
 ```
 
-## Déploiement
-Dossier publié : `dist/`. Commande de build : `npm run build` (voir `netlify.toml`).
+Production : `npm run build && npm run start`. L'hébergement doit fournir Node.js et une base PostgreSQL (le déploiement statique Netlify ne suffit plus).

@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+
+  .btn { @apply inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md font-label text-label-lg whitespace-nowrap transition-colors duration-state-change ease-state-change disabled:opacity-60; }
+  .btn-primary { @apply btn bg-light-primary text-light-on-primary hover:bg-light-primary-container; }
+  .btn-secondary { @apply btn bg-light-secondary text-light-on-secondary hover:opacity-95; }
+  .btn-outline { @apply btn bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low; }
+  .btn-ghost { @apply btn text-light-on-surface-variant border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container-low; }
+  .btn-danger { @apply btn bg-light-surface-container-lowest text-light-error border border-light-outline-variant hover:bg-light-error-container; }
+
+  .chip { @apply inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low; }
+  .chip-active { @apply inline-flex items-center px-gutter-md py-gutter-xs rounded-full font-label text-label-md bg-light-primary text-light-on-primary border border-light-primary; }
+
+  .card { @apply bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg; }
+  .panel { @apply bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg; }
+
+  .field-label { @apply font-label text-label-lg text-light-on-surface; }
+  .field-hint { @apply font-body text-body-sm text-light-on-surface-variant; }
+  .input { @apply w-full rounded-md border border-light-outline-variant bg-light-surface-container-lowest text-body-md text-light-on-surface px-gutter-md py-gutter-sm focus:border-light-primary focus:ring-light-primary; }
+  .eyebrow { @apply font-mono text-mono-sm text-light-primary; }
+}
+
+:focus-visible { outline: 2px solid #8C5000; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0ms !important; animation-duration: 0ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: white !important; }
+}
