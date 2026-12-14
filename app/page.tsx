@@ -69,7 +69,7 @@ export default async function HomePage() {
         <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://lh3.googleusercontent.com/aida/ALJJyrB3rxYTY-SBR8sfY4iHnVRJrqud0sydGeeJjvBvQluWPd538J3ocf9xtX4FEfFMmncDkpOjtLcIA_6xpB9cFNGM5PQO9BYZ0VfC4lSxlwztw7kzm5ampI4CIpG0k3nEnDPUJMtN0i_ZLNEbkjB1BxxzRQDeBnBP8AkCXK1vBI90IlTwEYHwKLzxmBh9h8lplT8dFRPdZmrv71-14MGeLC3pgw2rkjSQ5yPe6EmUxylj0XpT9F4NAqs"
+            src="/images/accueil.jpg"
             alt="Place communautaire animée à Tivaouane"
             className="w-full h-72 object-cover rounded-lg border border-light-primary-container bg-light-primary-container"
           />

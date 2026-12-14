@@ -35,7 +35,7 @@ export default async function CapSurDemainPage({ searchParams }: { searchParams:
         <div className="lg:col-span-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="https://lh3.googleusercontent.com/aida/ALJJyrBHeV9MWxn2rTRXnJnrf4rhSxpknygphcnTrZIGYADBMwzaGOjhDC13_qZ1AZZeO8N7Gf-nC8t49rAb2uL96f5CP5nSwxKJBIaoJP3xFYafCHoZbL4XXDqZJpjsvE3JOHHVx-bfk9rd71Fw3FEJixg3CDk_1WVSbcgvgsJPO1_nAm80wRmu_Y3gLYy3O_g-WhOkcwyJk6kjZkM2_BFYWKdOAfPsSpGVfuq-30wW41Q8MDvVfLlp-RpLdA"
+            src="/images/cap-sur-demain.jpg"
             alt="Illustration d’un Tivaouane durable et accueillant"
             loading="lazy"
             className="w-full h-64 object-cover rounded-lg border border-light-outline-variant bg-light-surface-container"
