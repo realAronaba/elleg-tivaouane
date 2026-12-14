@@ -63,4 +63,4 @@ node scripts/fetch-images.mjs   # (optionnel) télécharge des images distantes 
 
 ## Déploiement
 
-L'application a besoin de Node.js et d'une base PostgreSQL (Neon, Supabase, Render, VPS…). L'ancien déploiement statique sur Netlify ne suffit plus. Branche de travail : `app-nextjs` (dépôt `realAronaba/elleg-tivaouane`).
+L'application a besoin de Node.js et d'une base PostgreSQL (Neon, Supabase, Render, VPS…). Branche de travail : `app-nextjs` (dépôt `realAronaba/elleg-tivaouane`).

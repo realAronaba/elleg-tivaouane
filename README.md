@@ -27,4 +27,4 @@ Créer un autre compte équipe :
 npm run admin:create -- prenom@exemple.sn "Prénom Nom" "mot-de-passe-long" moderateur
 ```
 
-Production : `npm run build && npm run start`. L'hébergement doit fournir Node.js et une base PostgreSQL (le déploiement statique Netlify ne suffit plus).
+Production : `npm run build && npm run start`. L'hébergement doit fournir Node.js et une base PostgreSQL.
