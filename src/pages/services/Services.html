@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ËLLËG Services — Tivaouane 2035+</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#075985',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#004352',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C6E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8C5000',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCBF',
+        'light-on-secondary-container': '#4A2800',
+        'light-tertiary': '#5C3305',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC1',
+        'light-on-tertiary-container': '#2E1500',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#191C1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#DFDCD4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE8',
+        'light-surface-container': '#EAE5DC',
+        'light-surface-container-high': '#E0DAD0',
+        'light-surface-container-highest': '#D6CFC3',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#E3DDD3',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#6C7478',
+        'light-outline-variant': '#C7C1B7',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#EFF1F2',
+        'light-inverse-primary': '#90D0E5',
+        'dark-primary': '#90D0E5',
+        'dark-on-primary': '#003642',
+        'dark-primary-container': '#0F5C6E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB873',
+        'dark-on-secondary': '#4A2800',
+        'dark-secondary-container': '#6A3B00',
+        'dark-on-secondary-container': '#FFDCBF',
+        'dark-tertiary': '#FAB981',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#683C0F',
+        'dark-on-tertiary-container': '#FFDCC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E3E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#BFC8CC',
+        'dark-outline': '#899296',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E3E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#206679',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED APP SHELL HEADER -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../accueil/Accueil.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary font-headline text-title-md">Ë</span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">ËLLËG</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Tivaouane 2035+</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="flex items-center gap-gutter-xs">
+          <a href="../accueil/Accueil.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="../citoyen/Citoyen.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Citoyen</span>
+          </a>
+          <a href="../academy/Academy.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Academy</span>
+          </a>
+          <a href="../services/Services.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap">
+            <span data-design-text-token="label-lg">Services</span>
+          </a>
+          <a href="../opportunites/Opportunites.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Opportunités</span>
+          </a>
+          <a href="../cap-sur-demain/CapSurDemain.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Cap sur Demain</span>
+          </a>
+          <a href="../lab/Lab.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lab</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md whitespace-nowrap">FR · Wolof bientôt</span>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Compte facultatif</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- PAGE HEADER + SEARCH -->
+      <section class="flex flex-col gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Pilier 3 · Annuaire fiable sans compte</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface">ËLLËG Services</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant">
+            Retrouvez une information pratique ou une démarche à Tivaouane en trois étapes maximum. Aucune transaction officielle n’est simulée ici.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">1</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Cherchez en langage simple ou par domaine</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">2</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Vérifiez les pièces, horaires et contacts</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-primary text-light-on-primary font-label text-label-md shrink-0">3</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Présentez-vous au guichet compétent</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+          <!-- COMPONENT: searchbar-standard -->
+          <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="flex items-center gap-gutter-sm bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-xs focus-within:border-light-primary w-full max-w-xl">
+            <span class="material-symbols-outlined text-light-on-surface-variant pl-gutter-sm" aria-hidden="true">search</span>
+            <input id="services-search" type="search" aria-label="Rechercher un service ou une démarche" placeholder="Décrivez votre besoin : acte de naissance, carte scolaire, santé..." class="w-full border-0 bg-transparent text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Chercher une fiche" class="inline-flex items-center justify-center px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change ease-state-change shrink-0">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Chercher</span>
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Tous</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">État civil</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Santé</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Éducation</button>
+            <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Eau &amp; Énergie</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- TWO-COLUMN DIRECTORY + VERIFIED DETAIL SHEET -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: List of service cards -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <!-- Selected Service -->
+          <article class="bg-light-surface-container-lowest border border-light-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">État civil</span>
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Vérifié · 5 déc. 2026</span>
+              </span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Obtenir un extrait d’acte de naissance</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Guichet d’état civil de Tivaouane · 3 étapes</p>
+          </article>
+
+          <!-- Service 2 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Santé</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Vérifié · 2 déc. 2026</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Permanences des postes de santé de quartier</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Horaires confirmés, vaccination et consultations prénatales.</p>
+          </article>
+
+          <!-- Service 3 -->
+          <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm hover:border-light-primary transition-colors duration-state-change">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Éducation</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Vérifié · 1 déc. 2026</span>
+            </div>
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Inscription scolaire et pièces d’orientation</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Dossier élève, certificats de scolarité et contacts d’inspection.</p>
+          </article>
+        </div>
+
+        <!-- Right: Detailed Verified Sheet -->
+        <article class="lg:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-lg">
+          <header class="flex flex-col gap-gutter-sm pb-gutter-md border-b border-light-outline-variant">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Fiche pratique · SER-004</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Source : Centre d’état civil · Vérifiée le 5 déc. 2026</span>
+            </div>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Obtenir un extrait d’acte de naissance</h2>
+          </header>
+
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pièces à préparer</h3>
+            <ul class="list-disc pl-gutter-lg flex flex-col gap-gutter-xs text-body-md text-light-on-surface-variant">
+              <li>Numéro d’acte et année de naissance (ou ancien extrait / livret de famille).</li>
+              <li>Pièce d’identité du demandeur si la démarche concerne un proche.</li>
+            </ul>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Étapes sur place</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md">
+              <div class="bg-light-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Étape 1</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Présenter les références au guichet d’accueil le matin (8h00 – 13h30).</p>
+              </div>
+              <div class="bg-light-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Étape 2</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Régler les frais de timbre selon le tarif affiché au guichet.</p>
+              </div>
+              <div class="bg-light-surface-container-low rounded-lg p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Étape 3</span>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-balance">Retirer l’extrait vérifié et relire les noms et dates avant de partir.</p>
+              </div>
+            </div>
+          </div>
+
+          <footer class="pt-gutter-md border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Référent éditorial : Équipe ËLLËG Services</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Horaires confirmés du lundi au vendredi.</span>
+            </div>
+            <!-- COMPONENT: button-secondary -->
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-error border border-light-outline-variant hover:bg-light-error-container transition-colors duration-state-change ease-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">flag</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Information incorrecte</span>
+            </button>
+          </footer>
+        </article>
+
+      </section>
+
+    </main>
+
+    <!-- SHARED APP SHELL FOOTER -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-2xl">
+          ËLLËG Tivaouane 2035+ est une plateforme participative indépendante en phase pilote. Elle ne remplace ni la municipalité ni les procédures officielles.
+        </p>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#charte" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Charte de participation</a>
+          <a href="#relais" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Relais de quartier</a>
+          <a href="#confidentialite" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Données &amp; CDP</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cap sur Demain — ËLLËG Tivaouane</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'success': '#166534',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#92400E',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'info': '#075985',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F2FE',
+        'on-info-container': '#0C4A6E',
+        'light-primary': '#004352',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F5C6E',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#8C5000',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDCBF',
+        'light-on-secondary-container': '#4A2800',
+        'light-tertiary': '#5C3305',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDCC1',
+        'light-on-tertiary-container': '#2E1500',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8F4',
+        'light-on-background': '#191C1D',
+        'light-surface': '#FAF8F4',
+        'light-surface-dim': '#DFDCD4',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3EFE8',
+        'light-surface-container': '#EAE5DC',
+        'light-surface-container-high': '#E0DAD0',
+        'light-surface-container-highest': '#D6CFC3',
+        'light-on-surface': '#191C1D',
+        'light-surface-variant': '#E3DDD3',
+        'light-on-surface-variant': '#40484B',
+        'light-outline': '#6C7478',
+        'light-outline-variant': '#C7C1B7',
+        'light-inverse-surface': '#2E3132',
+        'light-inverse-on-surface': '#EFF1F2',
+        'light-inverse-primary': '#90D0E5',
+        'dark-primary': '#90D0E5',
+        'dark-on-primary': '#003642',
+        'dark-primary-container': '#0F5C6E',
+        'dark-on-primary-container': '#FFFFFF',
+        'dark-secondary': '#FFB873',
+        'dark-on-secondary': '#4A2800',
+        'dark-secondary-container': '#6A3B00',
+        'dark-on-secondary-container': '#FFDCBF',
+        'dark-tertiary': '#FAB981',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#683C0F',
+        'dark-on-tertiary-container': '#FFDCC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#111415',
+        'dark-on-background': '#E1E3E4',
+        'dark-surface': '#111415',
+        'dark-surface-dim': '#111415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1D',
+        'dark-surface-container': '#1D2021',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323536',
+        'dark-on-surface': '#E1E3E4',
+        'dark-surface-variant': '#40484B',
+        'dark-on-surface-variant': '#BFC8CC',
+        'dark-outline': '#899296',
+        'dark-outline-variant': '#40484B',
+        'dark-inverse-surface': '#E1E3E4',
+        'dark-inverse-on-surface': '#2E3132',
+        'dark-inverse-primary': '#206679',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Bricolage Grotesque"', 'sans-serif'],
+        'headline': ['"Bricolage Grotesque"', 'sans-serif'],
+        'title': ['"DM Sans"', 'sans-serif'],
+        'body': ['"DM Sans"', 'sans-serif'],
+        'label': ['"DM Sans"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-md-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=DM+Sans:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SHARED APP SHELL HEADER -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <a href="../accueil/Accueil.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary font-headline text-title-md">Ë</span>
+          <span class="flex flex-col">
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">ËLLËG</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Tivaouane 2035+</span>
+          </span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="flex items-center gap-gutter-xs">
+          <a href="../accueil/Accueil.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Accueil</span>
+          </a>
+          <a href="../citoyen/Citoyen.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Citoyen</span>
+          </a>
+          <a href="../academy/Academy.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Academy</span>
+          </a>
+          <a href="../services/Services.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Services</span>
+          </a>
+          <a href="../opportunites/Opportunites.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Opportunités</span>
+          </a>
+          <a href="../cap-sur-demain/CapSurDemain.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap">
+            <span data-design-text-token="label-lg">Cap sur Demain</span>
+          </a>
+          <a href="../lab/Lab.html" class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Lab</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <span data-design-text-token="label-md" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md whitespace-nowrap">FR · Wolof bientôt</span>
+          <!-- COMPONENT: button-secondary -->
+          <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest text-light-primary border border-light-outline-variant hover:bg-light-surface-container-low transition-colors duration-state-change ease-state-change whitespace-nowrap">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Compte facultatif</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- HERO SECTION -->
+      <section class="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Réflexions &amp; propositions citoyennes</span>
+          <h1 data-design-text-token="display-md" class="font-display text-display-md text-light-on-surface text-balance">Cap sur Demain : construire le Tivaouane de demain</h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Un espace ouvert pour partager vos réflexions de fond, débattre des priorités du territoire et formuler des propositions concrètes pour l’avenir de Tivaouane.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <!-- COMPONENT: button-with-icon -->
+            <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-secondary text-light-on-secondary hover:opacity-95 transition-opacity duration-state-change ease-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Partager une réflexion</span>
+            </button>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Consultatif · Restitution publique</span>
+          </div>
+        </div>
+        <div class="lg:col-span-5">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBHeV9MWxn2rTRXnJnrf4rhSxpknygphcnTrZIGYADBMwzaGOjhDC13_qZ1AZZeO8N7Gf-nC8t49rAb2uL96f5CP5nSwxKJBIaoJP3xFYafCHoZbL4XXDqZJpjsvE3JOHHVx-bfk9rd71Fw3FEJixg3CDk_1WVSbcgvgsJPO1_nAm80wRmu_Y3gLYy3O_g-WhOkcwyJk6kjZkM2_BFYWKdOAfPsSpGVfuq-30wW41Q8MDvVfLlp-RpLdA" alt="Illustration d&#39;un Tivaouane durable et accueillant" class="w-full h-64 object-cover rounded-lg border border-light-outline-variant">
+        </div>
+      </section>
+
+      <!-- THEMES FILTER -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Thèmes de réflexion</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">34 propositions publiées</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-md">Tous les thèmes</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Cadre de vie &amp; ombre</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Eau &amp; environnement</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Mobilité douce</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Jeunesse &amp; emploi</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Économie locale</button>
+          <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Patrimoine</button>
+        </div>
+      </section>
+
+      <!-- REFLEXIONS & PROPOSITIONS GRID -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+
+        <!-- Proposition 1 -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Cadre de vie · Proposition</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Corridors ombragés et arbres fruitiers le long des axes piétons</h3>
+              </div>
+              <!-- COMPONENT: badge-status -->
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">En débat</span>
+              </span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Planter des essences locales résistantes à la chaleur sur les trajets vers les écoles et marchés, avec parrainage de chaque arbre par les riverains.
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Proposé par A. Ndiaye (Keur Khaly) · 19 contributions associées
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">10 déc. 2026</span>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Enrichir la proposition</button>
+          </footer>
+        </article>
+
+        <!-- Proposition 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Économie locale · Réflexion</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Halles artisanales partagées et énergie solaire pour les jeunes créateurs</h3>
+              </div>
+              <!-- COMPONENT: badge-success -->
+              <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">Synthèse prête</span>
+              </span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Mutualiser des ateliers équipés en électricité solaire pour les jeunes tailleurs, menuisiers et réparateurs afin de réduire leurs charges de démarrage.
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Proposé par Collectif Artisans Médina · 24 contributions associées
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">8 déc. 2026</span>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-primary font-label text-label-lg hover:bg-light-surface-container-low">Lire la synthèse</button>
+          </footer>
+        </article>
+
+        <!-- Proposition 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Eau &amp; environnement · Proposition</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Récupération des eaux de pluie dans les écoles publiques</h3>
+              </div>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">En débat</span>
+              </span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Installer des citernes simples sur les toitures scolaires pour l’arrosage des jardins pédagogiques et le nettoyage quotidien.
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Proposé par Association Parents Escale · 14 contributions associées
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">6 déc. 2026</span>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Enrichir la proposition</button>
+          </footer>
+        </article>
+
+        <!-- Proposition 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <header class="flex items-start justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Patrimoine · Réflexion</span>
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Parcours mémoire et accueil des visiteurs autour du patrimoine de Tivaouane</h3>
+              </div>
+              <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-info-container text-on-info-container shrink-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md">En débat</span>
+              </span>
+            </header>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+              Créer des repères historiques bilingues (français et wolof) animés par de jeunes guides formés localement.
+            </p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Proposé par Cercle Culturel Ndiobène · 11 contributions associées
+            </p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-light-outline-variant flex items-center justify-between gap-gutter-md">
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">4 déc. 2026</span>
+            <button type="button" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-light-primary-container">Enrichir la proposition</button>
+          </footer>
+        </article>
+
+      </section>
+
+      <!-- TRANSVERSAL BRIDGE TO LAB & CITOYEN -->
+      <section class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-primary">Limites de représentativité &amp; passage à l’action</span>
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Transformer une réflexion en initiative de terrain</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+            Ces contributions sont consultatives et ne valent pas décision officielle. Les propositions matures peuvent être testées concrètement dans ËLLËG Lab.
+          </p>
+        </div>
+        <a href="../lab/Lab.html" class="inline-flex items-center gap-gutter-sm px-gutter-lg py-gutter-sm rounded-md bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Voir les actions au Lab</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- SHARED APP SHELL FOOTER -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant max-w-2xl">
+          ËLLËG Tivaouane 2035+ est une plateforme participative indépendante en phase pilote. Elle ne remplace ni la municipalité ni les procédures officielles.
+        </p>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#charte" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Charte de participation</a>
+          <a href="#relais" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Relais de quartier</a>
+          <a href="#confidentialite" data-design-text-token="label-md" class="font-label text-label-md text-light-primary hover:underline">Données &amp; CDP</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

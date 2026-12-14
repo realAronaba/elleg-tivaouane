@@ -1,0 +1,14 @@
+{
+  "name": "elleg-tivaouane-site",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "node build.mjs && tailwindcss -i src/styles.css -o dist/assets/styles.css --minify",
+    "serve": "npx --yes serve dist -l 4173"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.9",
+    "tailwindcss": "^3.4.17"
+  }
+}
