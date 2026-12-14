@@ -9,7 +9,7 @@ const IMAGES = {
 await mkdir(new URL('../public/images/', import.meta.url), { recursive: true });
 for (const [name, url] of Object.entries(IMAGES)) {
   const res = await fetch(url);
-  if (!res.ok) { console.error(name, 'échec', res.status); process.exitCode = 1; continue; }
+  if (!res.ok || !String(res.headers.get('content-type')).startsWith('image/')) { console.error(name, 'échec', res.status, res.headers.get('content-type'), '(lien Google qui demande une connexion ?)'); process.exitCode = 1; continue; }
   const buf = Buffer.from(await res.arrayBuffer());
   await writeFile(new URL('../public/images/' + name, import.meta.url), buf);
   console.log(name, 'ok', buf.length, 'octets', res.headers.get('content-type'));
