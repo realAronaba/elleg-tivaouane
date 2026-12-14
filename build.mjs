@@ -73,6 +73,10 @@ function transform(html, slug) {
   // Stitch's fixed preview height becomes a normal full-screen layout.
   out = out.replace(/min-h-\[1024px\] flex flex-col" data-stitch-vh="[^"]*"/, 'min-h-screen flex flex-col"');
   out = removeLab(out);
+  // Page names without the "ËLLËG " prefix (Ba, 14 déc. 2026): "ËLLËG Academy" -> "Academy".
+  // The brand stays in the header logo and in running text.
+  out = out.replace(/>(\s*)ËLLËG (?=\S)/g, '>$1');
+  out = out.replace(/<title>\s*([^<—]+?)\s*—[^<]*<\/title>/, '<title>$1 — ËLLËG Tivaouane</title>');
   if (/\.\.\/lab\//.test(out)) throw new Error(`Lien restant vers le Lab (${slug})`);
   return rewriteLinks(out);
 }
@@ -103,13 +107,13 @@ function placeholder(template, section) {
   const main = `<main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-section">
       <section class="bg-light-surface-container-low border border-light-outline-variant rounded-xl p-gutter-xl flex flex-col gap-gutter-md items-start">
         <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Bientôt disponible</span>
-        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">ËLLËG ${section.label}</h1>
+        <h1 class="font-display text-display-md-mobile md:text-display-md text-light-on-surface">${section.label}</h1>
         <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose">Cette rubrique est en cours de préparation. Revenez bientôt.</p>
         <a href="/" class="inline-flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Retour à l’accueil</a>
       </section>
     </main>`;
   return template
-    .replace(/<title>[^<]*<\/title>/, `<title>${section.label} — ËLLËG Tivaouane 2035+</title>`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${section.label} — ËLLËG Tivaouane</title>`)
     .replace(/<main[\s\S]*<\/main>/, main)
     .replace(/ aria-current="page" class="px-gutter-md py-gutter-sm rounded-md bg-light-primary text-light-on-primary font-label text-label-lg whitespace-nowrap"/,
       ' class="px-gutter-md py-gutter-sm rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface font-label text-label-lg whitespace-nowrap transition-colors duration-state-change"')
