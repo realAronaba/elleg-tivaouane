@@ -63,6 +63,8 @@ function transform(html, slug) {
   out = out.replace(/\s*<style>\.material-symbols-outlined[^<]*<\/style>/, '');
   // Real logo instead of the "Ë" placeholder tile.
   out = out.replace(/<span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary font-headline text-title-md">Ë<\/span>/, LOGO);
+  // Header subtitle: "Tivaouane" only (Ba, 14 déc. 2026).
+  out = out.replace('text-mono-sm text-light-on-surface-variant">Tivaouane 2035+</span>', 'text-mono-sm text-light-on-surface-variant">Tivaouane</span>');
   // The desktop nav only fits on wide screens; smaller screens get a menu button.
   out = out.replace('<nav aria-label="Navigation principale" class="flex ', '<nav aria-label="Navigation principale" class="hidden xl:flex ');
   out = out.replace(/(<span data-design-text-token="label-md" class="px-gutter-sm[^"]*?)whitespace-nowrap">FR · Wolof bientôt/, '$1whitespace-nowrap hidden md:inline-flex">FR · Wolof bientôt');
