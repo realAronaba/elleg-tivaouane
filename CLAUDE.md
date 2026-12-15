@@ -2,7 +2,7 @@
 
 @AGENTS.md
 
-Plateforme citoyenne de Tivaouane. Application **Next.js 16 (App Router) + PostgreSQL**, écrite en TypeScript, fidèle aux maquettes Google Stitch et au cahier des charges V3.
+Plateforme citoyenne de Tivaouane, slogan « Construisons ensemble notre ville » (titre d’accueil, pied de page, métadonnées). Application **Next.js 16 (App Router) + PostgreSQL**, écrite en TypeScript, fidèle aux maquettes Google Stitch et au cahier des charges V3.
 Les échanges avec le porteur du projet, les textes de l'interface et les messages de commit se font **en français**.
 
 ## Commandes
