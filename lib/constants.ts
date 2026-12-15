@@ -100,6 +100,8 @@ export const REPORT_MOTIFS = {
   abus: 'Propos abusif ou irrespectueux',
   donnees: 'Donnée personnelle publiée',
   doublon: 'Doublon',
+  fermee: 'Activité fermée ou introuvable',
+  fraude: 'Arnaque ou pratique trompeuse',
   autre: 'Autre',
 } as const;
 export const REPORT_CIBLES: Record<string, string> = {
@@ -109,4 +111,24 @@ export const REPORT_CIBLES: Record<string, string> = {
   service: 'Fiche service',
   opportunity: 'Annonce',
   formation: 'Formation',
+  pro: 'Fiche annuaire',
 };
+
+// ---------- Annuaire des artisans, commerçants et prestataires ----------
+export const ANNUAIRE_CATEGORIES = {
+  artisanat: 'Artisanat',
+  couture: 'Couture & mode',
+  alimentation: 'Alimentation & produits locaux',
+  restauration: 'Restauration',
+  commerce: 'Commerce & boutique',
+  reparation: 'Réparation & dépannage',
+  batiment: 'Bâtiment & travaux',
+  beaute: 'Beauté & bien-être',
+  transport: 'Transport & livraison',
+  numerique: 'Numérique & services',
+  autre: 'Autre activité',
+} as const;
+export type AnnuaireCategorie = keyof typeof ANNUAIRE_CATEGORIES;
+
+export const ANNUAIRE_PHOTOS_MAX = 3;
+export const ANNUAIRE_PHOTO_OCTETS_MAX = 2 * 1024 * 1024;

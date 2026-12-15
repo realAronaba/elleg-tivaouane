@@ -33,6 +33,10 @@ async function describe(type: string, id: number): Promise<{ titre: string; href
       const r = await one<{ titre: string; slug: string }>('SELECT titre, slug FROM formations WHERE id = $1', [id]);
       return r && { titre: r.titre, href: `/academy/${r.slug}` };
     }
+    case 'pro': {
+      const r = await one<{ nom: string }>(`SELECT nom FROM annuaire WHERE id = $1 AND moderation = 'publiee'`, [id]);
+      return r && { titre: r.nom, href: `/services/annuaire/${id}` };
+    }
     default:
       return null;
   }
@@ -45,7 +49,9 @@ export default async function SignalerPage({ searchParams }: { searchParams: Pro
   if (!(type in REPORT_CIBLES) || !id) notFound();
   const cible = await describe(type, id);
   if (!cible) notFound();
-  const erreur = ['service', 'opportunity', 'formation'].includes(type);
+  const erreur = ['service', 'opportunity', 'formation', 'pro'].includes(type);
+  // Les motifs « activité fermée » et « arnaque » ne concernent que l'annuaire.
+  const motifs = Object.entries(REPORT_MOTIFS).filter(([k]) => type === 'pro' || !['fermee', 'fraude'].includes(k));
 
   return (
     <Main narrow>
@@ -67,7 +73,7 @@ export default async function SignalerPage({ searchParams }: { searchParams: Pro
           <Field label="Motif" htmlFor="motif">
             <select id="motif" name="motif" required defaultValue={erreur ? 'erreur' : ''} className="input">
               <option value="" disabled>Choisir…</option>
-              {Object.entries(REPORT_MOTIFS).map(([k, label]) => (
+              {motifs.map(([k, label]) => (
                 <option key={k} value={k}>{label}</option>
               ))}
             </select>

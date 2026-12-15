@@ -7,7 +7,8 @@ import { z } from 'zod';
 import { audit, login, logout, requireUser } from '@/lib/auth';
 import { one, pool, query } from '@/lib/db';
 import { fail, type FormState } from '@/lib/forms';
-import { CRITERES, DOMAINES, IDEA_STATUTS, OPP_PUBLICS, OPP_TYPES, ROLES, SUJETS } from '@/lib/constants';
+import { lirePhotos } from '@/lib/photos';
+import { ANNUAIRE_CATEGORIES, CRITERES, DOMAINES, IDEA_STATUTS, OPP_PUBLICS, OPP_TYPES, ROLES, SUJETS } from '@/lib/constants';
 
 // ---------- Connexion ----------
 const tentatives = new Map<string, { n: number; depuis: number }>();
@@ -353,3 +354,71 @@ export async function basculerUtilisateur(fd: FormData) {
 }
 
 export { fail };
+
+// ---------- Annuaire des artisans et commerçants ----------
+export async function modererPro(fd: FormData) {
+  const user = await requireUser('annuaire');
+  const id = Number(fd.get('id'));
+  const decision = str(fd, 'decision');
+  const motif = optStr(fd, 'motif');
+  if (!id || !['publiee', 'masquee'].includes(decision)) return;
+  if (decision === 'masquee' && !motif) back(`/admin/annuaire/${id}`, 'Indiquez un motif pour masquer une fiche.');
+  await query('UPDATE annuaire SET moderation = $1, moderation_motif = $2, updated_at = now() WHERE id = $3', [decision, motif, id]);
+  await audit(user.id, decision === 'publiee' ? 'publication' : 'masquage', `pro:${id}`, { motif });
+  back(str(fd, 'retour') || `/admin/annuaire/${id}`, decision === 'publiee' ? 'Fiche publiée dans l’annuaire.' : 'Fiche masquée.');
+}
+
+export async function verifierPro(fd: FormData) {
+  const user = await requireUser('verifier');
+  const id = Number(fd.get('id'));
+  if (!id) return;
+  const verifie = str(fd, 'verifie') === 'oui';
+  const note = optStr(fd, 'verification_note');
+  if (verifie && !note) back(`/admin/annuaire/${id}`, 'Décrivez le contrôle effectué (visite, appel, pièce vue) avant d’attribuer le badge.');
+  if (verifie) {
+    await query(
+      'UPDATE annuaire SET verifie = true, verifie_le = current_date, verifie_par = $2, verification_note = $3, updated_at = now() WHERE id = $1',
+      [id, user.id, note],
+    );
+  } else {
+    await query('UPDATE annuaire SET verifie = false, verifie_le = NULL, verifie_par = NULL, verification_note = $2, updated_at = now() WHERE id = $1', [id, note]);
+  }
+  await audit(user.id, verifie ? 'verification' : 'retrait_verification', `pro:${id}`, { note });
+  back(`/admin/annuaire/${id}`, verifie ? 'Badge « Vérifié » attribué.' : 'Badge « Vérifié » retiré.');
+}
+
+export async function enregistrerPro(fd: FormData) {
+  const user = await requireUser('annuaire');
+  const id = Number(fd.get('id'));
+  if (!id) return;
+  const categorie = str(fd, 'categorie');
+  const champs = ['nom', 'responsable', 'metier', 'description', 'telephone'].map((k) => str(fd, k));
+  if (champs.some((v) => !v) || !(categorie in ANNUAIRE_CATEGORIES)) {
+    back(`/admin/annuaire/${id}`, 'Nom, responsable, métier, catégorie, description et téléphone sont obligatoires.');
+  }
+  const nbPhotos = (await one<{ n: number }>('SELECT count(*)::int AS n FROM annuaire_photos WHERE annuaire_id = $1', [id]))!.n;
+  const { photos, erreur } = await lirePhotos(fd, 'photos', nbPhotos);
+  if (erreur) back(`/admin/annuaire/${id}`, erreur);
+  const [nom, responsable, metier, description, telephone] = champs;
+  await query(
+    `UPDATE annuaire SET nom=$1, responsable=$2, metier=$3, categorie=$4, quartier_id=$5, adresse=$6, description=$7, telephone=$8,
+       whatsapp=$9, horaires=$10, updated_at=now() WHERE id=$11`,
+    [nom, responsable, metier, categorie, Number(fd.get('quartier_id')) || null, optStr(fd, 'adresse'), description, telephone,
+     fd.get('whatsapp') === 'on', optStr(fd, 'horaires'), id],
+  );
+  for (const [i, p] of photos.entries()) {
+    await query('INSERT INTO annuaire_photos (annuaire_id, type_mime, contenu, ordre) VALUES ($1,$2,$3,$4)', [id, p.type_mime, p.contenu, nbPhotos + i]);
+  }
+  await audit(user.id, 'modification', `pro:${id}`, { photos_ajoutees: photos.length });
+  back(`/admin/annuaire/${id}`, 'Fiche enregistrée.');
+}
+
+export async function supprimerPhotoPro(fd: FormData) {
+  const user = await requireUser('annuaire');
+  const id = Number(fd.get('id'));
+  const photo = Number(fd.get('photo'));
+  if (!id || !photo) return;
+  await query('DELETE FROM annuaire_photos WHERE id = $1 AND annuaire_id = $2', [photo, id]);
+  await audit(user.id, 'suppression_photo', `pro:${id}`, { photo });
+  back(`/admin/annuaire/${id}`, 'Photo supprimée.');
+}

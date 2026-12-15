@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { ServicesTabs } from '@/components/ServicesTabs';
 import { Badge, Chips, Empty, Icon, Main } from '@/components/ui';
 import { DOMAINES } from '@/lib/constants';
 import { getService, searchServices } from '@/lib/data/catalog';
@@ -37,6 +38,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
             Retrouvez une information pratique ou une démarche à Tivaouane en trois étapes maximum. Aucune transaction officielle n’est simulée ici.
           </p>
         </div>
+        <ServicesTabs actif="demarches" />
         <ol className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
           {['Cherchez en langage simple ou par domaine', 'Vérifiez les pièces, horaires et contacts', 'Présentez-vous au guichet compétent'].map((t, i) => (
             <li key={t} className="flex items-center gap-gutter-sm">

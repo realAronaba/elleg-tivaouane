@@ -18,6 +18,7 @@ const lien = (type: string, id: number, ref: string | null) =>
     service: `/admin/services/${id}`,
     opportunity: `/admin/opportunites/${id}`,
     formation: `/admin/formations/${id}`,
+    pro: `/admin/annuaire/${id}`,
   })[type] ?? null;
 
 export default async function SignalementsPage({ searchParams }: { searchParams: Promise<{ ok?: string; tous?: string }> }) {
@@ -25,7 +26,7 @@ export default async function SignalementsPage({ searchParams }: { searchParams:
   const { ok, tous } = await searchParams;
   const rows = await query<{ id: number; cible_type: string; cible_id: number; motif: string; details: string | null; contact: string | null; statut: string; reponse: string | null; created_at: Date; ref: string | null; titre: string | null }>(
     `SELECT r.*, i.reference AS ref,
-       coalesce(i.titre, rf.titre, s.titre, o.titre, f.titre, left(c.contenu, 80)) AS titre
+       coalesce(i.titre, rf.titre, s.titre, o.titre, f.titre, a.nom, left(c.contenu, 80)) AS titre
      FROM reports r
      LEFT JOIN ideas i ON r.cible_type = 'idea' AND i.id = r.cible_id
      LEFT JOIN reflections rf ON r.cible_type = 'reflection' AND rf.id = r.cible_id
@@ -33,6 +34,7 @@ export default async function SignalementsPage({ searchParams }: { searchParams:
      LEFT JOIN opportunities o ON r.cible_type = 'opportunity' AND o.id = r.cible_id
      LEFT JOIN formations f ON r.cible_type = 'formation' AND f.id = r.cible_id
      LEFT JOIN comments c ON r.cible_type = 'comment' AND c.id = r.cible_id
+     LEFT JOIN annuaire a ON r.cible_type = 'pro' AND a.id = r.cible_id
      ${tous ? '' : "WHERE r.statut = 'ouvert'"}
      ORDER BY r.created_at DESC LIMIT 200`,
   );

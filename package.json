@@ -8,8 +8,8 @@
     "start": "next start -p 3000",
     "lint": "tsc --noEmit",
     "db:migrate": "node scripts/migrate.mjs",
-    "db:seed": "node scripts/seed.mjs",
-    "db:setup": "node scripts/migrate.mjs && node scripts/seed.mjs",
+    "db:seed": "node scripts/seed.mjs && node scripts/seed-annuaire.mjs",
+    "db:setup": "node scripts/migrate.mjs && node scripts/seed.mjs && node scripts/seed-annuaire.mjs",
     "admin:create": "node scripts/create-admin.mjs"
   },
   "dependencies": {

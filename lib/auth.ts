@@ -19,6 +19,8 @@ export const PERMISSIONS = {
   contenus: ['animateur'],
   formations: ['pedagogique'],
   signalements: ['moderateur', 'animateur'],
+  annuaire: ['moderateur', 'referent', 'animateur'],
+  verifier: ['referent', 'animateur'],
   indicateurs: ['animateur', 'pedagogique', 'moderateur', 'referent'],
   utilisateurs: [],
 } as const satisfies Record<string, readonly Role[]>;

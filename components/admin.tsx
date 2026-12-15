@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { Badge } from '@/components/ui';
 
 // Petits composants partagés par les écrans du back-office.
 
@@ -62,4 +63,10 @@ export function Stat({ label, value, hint, href }: { label: string; value: React
   ) : (
     <div className="card flex flex-col gap-gutter-xs">{body}</div>
   );
+}
+
+export function ModerationBadge({ etat }: { etat: string }) {
+  if (etat === 'publiee') return <Badge tone="success">Publiée</Badge>;
+  if (etat === 'masquee') return <Badge tone="error">Masquée</Badge>;
+  return <Badge tone="warning">En attente</Badge>;
 }

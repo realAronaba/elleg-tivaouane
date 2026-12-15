@@ -15,13 +15,14 @@ npm run dev              # http://localhost:3000
 npm run lint             # vérification TypeScript (tsc --noEmit)
 npm run build && npm run start
 npm run db:migrate       # applique seulement les nouvelles migrations
+node scripts/seed-annuaire.mjs   # fiches de démonstration de l'annuaire (si vide)
 npm run admin:create -- email "Nom" "mot-de-passe" role   # role : admin, moderateur, animateur, pedagogique, referent
 node scripts/fetch-images.mjs   # (optionnel) télécharge des images distantes dans public/images/
 ```
 
 ## Structure
 
-- `app/` : pages publiques par espace. `citoyen/` (idées), `academy/` (formations, leçons, quiz, attestation), `services/`, `opportunites/`, `cap-sur-demain/` (réflexions). Pages transversales : `recherche/`, `mon-suivi/`, `signaler/`, `charte/`, `relais/`, `donnees/`.
+- `app/` : pages publiques par espace. `citoyen/` (idées), `academy/` (formations, leçons, quiz, attestation), `services/` (démarches + `services/annuaire/` : annuaire des artisans et commerçants), `opportunites/`, `cap-sur-demain/` (réflexions). Pages transversales : `recherche/`, `mon-suivi/`, `signaler/`, `charte/`, `relais/`, `donnees/`.
 - `app/**/actions.ts` : server actions (validation avec zod ou les helpers de `lib/forms.ts`).
 - `app/admin/` : back-office. `connexion/`, `(espace)/` (pages protégées), `actions.ts`, `export/[kind]/route.ts` (CSV).
 - `lib/` : `db.ts` (pool `pg`, `query`, `one`), `auth.ts` (sessions, RBAC `PERMISSIONS`, `requireUser`, `audit`), `visitor.ts` (cookie anonyme `elleg_vid`), `constants.ts` (statuts, thèmes, critères), `format.ts`, `nav.ts`, `data/*` (requêtes SQL par domaine).
@@ -35,6 +36,7 @@ node scripts/fetch-images.mjs   # (optionnel) télécharge des images distantes 
 - **Pas de compte citoyen.** Le suivi passe par des codes : `CIT-001` pour une idée, `ACA-XXXXXX` pour une inscription. Les soutiens et la progression sont liés au cookie anonyme.
 - Toute contribution publique (idée, réflexion, commentaire) arrive en `moderation = 'en_attente'` et n'est visible qu'après publication dans le back-office. Les masquages exigent un motif.
 - Les décisions `retenue`, `non_retenue` et `a_reformuler` exigent une réponse motivée publique. Une décision ËLLËG ne doit jamais être présentée comme un engagement municipal.
+- Annuaire (`annuaire`, références `PRO-xxx`) : inscription publique sans compte avec consentement, publiée après modération ; le badge « Vérifié » (date + note de contrôle) est attribué par un référent ou l'animation (permission `verifier`). Photos stockées en base (`annuaire_photos`, 3 × 2 Mo, type vérifié par les octets), servies par `services/annuaire/photo/[id]` (photos d'une fiche non publiée réservées à l'équipe).
 - Qualification d'une idée : grille de 8 critères notés de 0 à 3 (`CRITERES` dans `lib/constants.ts`).
 - Les actions du back-office sont tracées avec `audit()`. Vérifier les droits avec `requireUser('permission')` dans chaque page et chaque action.
 - **Le Lab / « Réaliser » a été supprimé** (projets, jalons, preuves). Ne pas le réintroduire, et ignorer ces parties du cahier des charges.

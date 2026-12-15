@@ -32,6 +32,7 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
     WHERE c.moderation = 'en_attente'
     ORDER BY created_at`);
 
+  const pro = (await query<{ n: number }>(`SELECT count(*)::int AS n FROM annuaire WHERE moderation = 'en_attente'`))[0].n;
   const LABEL = { idea: 'Idée citoyenne', reflection: 'Réflexion · Cap sur Demain', comment: 'Commentaire / contribution' };
 
   return (
@@ -40,6 +41,11 @@ export default async function ModerationPage({ searchParams }: { searchParams: P
       intro="Vérifiez le respect de la charte et l’absence de doublon avant publication. Un masquage doit toujours être motivé : le motif est visible par l’auteur."
       ok={ok}
     >
+      {pro > 0 && (
+        <Link href="/admin/annuaire?etat=en_attente" className="panel font-label text-label-lg text-light-primary hover:underline">
+          {pro} inscription{pro > 1 ? 's' : ''} à l’annuaire des artisans et commerçants en attente →
+        </Link>
+      )}
       {items.length === 0 ? (
         <Empty>Aucun contenu en attente. 🎉</Empty>
       ) : (

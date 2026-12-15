@@ -18,6 +18,7 @@ const ITEMS: { href: string; label: string; icon: string; perm?: Permission }[] 
   { href: '/admin/inscriptions', label: 'Inscriptions', icon: 'how_to_reg', perm: 'formations' },
   { href: '/admin/services', label: 'Fiches services', icon: 'fact_check', perm: 'contenus' },
   { href: '/admin/opportunites', label: 'Opportunités', icon: 'work', perm: 'contenus' },
+  { href: '/admin/annuaire', label: 'Annuaire', icon: 'storefront', perm: 'annuaire' },
   { href: '/admin/signalements', label: 'Signalements', icon: 'flag', perm: 'signalements' },
   { href: '/admin/indicateurs', label: 'Indicateurs', icon: 'monitoring', perm: 'indicateurs' },
   { href: '/admin/journal', label: 'Journal', icon: 'history', perm: 'utilisateurs' },
