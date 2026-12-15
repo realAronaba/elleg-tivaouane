@@ -4,8 +4,8 @@ import { SiteHeader } from '@/components/SiteHeader';
 import { SiteFooter } from '@/components/SiteFooter';
 
 export const metadata: Metadata = {
-  title: { default: 'ËLLËG Tivaouane — Ensemble, construisons notre ville !', template: '%s — ËLLËG Tivaouane' },
-  description: 'Ensemble, construisons notre ville ! Une ville qui écoute, des talents qui grandissent et des idées qui deviennent des actions.',
+  title: { default: 'ËLLËG Tivaouane — Ensemble, construisons notre ville', template: '%s — ËLLËG Tivaouane' },
+  description: 'Ensemble, construisons notre ville. Une ville qui écoute, des talents qui grandissent et des idées qui deviennent des actions.',
   icons: { icon: '/favicon.png', apple: '/icon-192.png' },
   manifest: '/manifest.webmanifest',
   openGraph: { siteName: 'ËLLËG Tivaouane', images: ['/logo-512.jpg'], locale: 'fr_SN' },

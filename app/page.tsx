@@ -28,7 +28,7 @@ export default async function HomePage() {
             <span className="font-mono text-mono-sm text-light-inverse-primary">Accès libre sans inscription</span>
           </div>
           <div className="flex flex-col gap-gutter-sm">
-            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-balance">Ensemble, construisons notre ville !</h1>
+            <h1 className="font-display text-display-lg-mobile md:text-display-lg text-balance">Ensemble, construisons notre ville</h1>
             <p className="font-body text-body-lg max-w-prose text-pretty">
               Une ville qui écoute, des talents qui grandissent et des idées qui deviennent des actions. Trouvez une démarche vérifiée, formez-vous ou agissez dans votre quartier.
             </p>
