@@ -73,9 +73,6 @@ export default async function HomePage() {
             alt="Tivaouane demain : rue arborée, panneaux solaires et la grande mosquée en arrière-plan"
             className="w-full h-72 lg:h-80 object-cover object-top rounded-lg border border-light-primary-container bg-light-primary-container"
           />
-          <p className="font-body text-body-sm text-light-inverse-primary">
-            <Link href="/relais" className="underline">Relais physiques</Link> disponibles dans les quartiers pilotes pour l’accompagnement hors ligne.
-          </p>
         </div>
       </section>
 
