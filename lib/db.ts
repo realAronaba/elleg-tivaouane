@@ -12,7 +12,11 @@ export const pool =
     database: process.env.PGDATABASE,
     user: process.env.PGUSER,
     password: process.env.PGPASSWORD,
+    // Chiffrement : PGSSLMODE (require, verify-full) est lu automatiquement par le pilote pg.
     max: 10,
+    // Une requête trop longue est interrompue au lieu de bloquer le serveur.
+    statement_timeout: 10_000,
+    connectionTimeoutMillis: 10_000,
   });
 
 if (process.env.NODE_ENV !== 'production') globalForPg.pgPool = pool;

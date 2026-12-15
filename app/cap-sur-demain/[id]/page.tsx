@@ -9,17 +9,18 @@ import { getReflection } from '@/lib/data/catalog';
 import { getPublicComments } from '@/lib/data/ideas';
 import { dateFr, pluriel } from '@/lib/format';
 import { commenter } from '@/app/actions/comments';
+import { entier } from '@/lib/valeurs';
 
 export const dynamic = 'force-dynamic';
 type Params = Promise<{ id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const r = await getReflection(Number((await params).id) || 0);
+  const r = await getReflection(entier((await params).id));
   return { title: r && r.moderation === 'publiee' ? r.titre : 'Cap sur Demain' };
 }
 
 export default async function ReflectionPage({ params }: { params: Params }) {
-  const r = await getReflection(Number((await params).id) || 0);
+  const r = await getReflection(entier((await params).id));
   if (!r || r.moderation !== 'publiee') notFound();
   const contributions = await getPublicComments('reflection', r.id);
 

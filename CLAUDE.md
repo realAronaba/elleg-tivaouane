@@ -52,14 +52,19 @@ node scripts/fetch-images.mjs   # (optionnel) télécharge des images distantes 
 
 ## Sécurité
 
-- **Ne jamais commiter `.env`** ni aucun identifiant. Seul `.env.example` (valeurs factices) est versionné.
-- Requêtes SQL toujours paramétrées (`$1`, `$2`…), jamais de concaténation de valeurs utilisateur.
-- Les mots de passe sont hachés avec bcrypt (10 caractères minimum). Les sessions sont stockées hachées (sha256) et la connexion est limitée en nombre d'essais.
-- Les exports CSV neutralisent les formules (`=`, `+`, `-`, `@`).
+- **Ne jamais commiter `.env`** ni aucun identifiant. Seul `.env.example` (valeurs factices) est versionné. Le dépôt est public.
+- Requêtes SQL toujours paramétrées (`$1`, `$2`…), jamais de concaténation de valeurs utilisateur. Identifiants venant d'une adresse ou d'un formulaire : passer par `entier()` (`lib/valeurs.ts`) ou zod `.int().positive().max(2_147_483_647)`.
+- Les mots de passe sont hachés avec bcrypt (10 caractères minimum). Les sessions sont stockées hachées (sha256), cookie `__Host-elleg_session` en production (`HttpOnly`, `SameSite=Strict`). Toute modification d'un compte ferme ses sessions.
+- Anti-abus (`lib/securite.ts`, table `rate_limits`) : connexion limitée par e-mail (5) et par IP hachée (20) sur 15 min ; chaque formulaire public appelle `garde(fd, type)` après validation (champ piège `site_web` ajouté par `ActionForm` + limite par IP). Nouvelle action publique = nouvelle entrée dans `LIMITES`.
+- Redirections du back-office construites à partir d'un champ de formulaire : toujours via `cheminAdmin()` (`lib/chemins.ts`). Liens externes saisis : `https://` uniquement.
+- En-têtes de sécurité (CSP, HSTS, X-Frame-Options…) dans `next.config.ts`. Ajouter une source externe (script, image, police) exige de l'ajouter à la CSP.
+- `instrumentation.ts` + `lib/config.ts` : en production, le serveur refuse de démarrer si une variable PG manque, si le mot de passe est faible ou si une base distante n'a pas `PGSSLMODE=require`. En production, utiliser le rôle limité de `db/roles.sql`.
+- Les exports CSV neutralisent les formules (`=`, `+`, `-`, `@`, tabulation, retour chariot).
+- Tests de sécurité : `npm run test:securite` (Playwright, `tests/securite.spec.ts`) sur une base de **test** uniquement, serveur lancé avec `npm run build && npm run start`. Ils tournent aussi sur GitHub (`.github/workflows/securite.yml`), avec CodeQL et Dependabot.
 
 ## Avant de livrer
 
-1. `npm run lint` sans erreur.
+1. `npm run lint` sans erreur, et `npm run test:securite` si l'authentification, une action ou un formulaire change.
 2. Tester les pages touchées avec `npm run dev` : parcours public et, si besoin, back-office avec un compte du bon rôle.
 3. Si le schéma change, ajouter une nouvelle migration `db/migrations/00X_*.sql` plutôt que modifier `001_init.sql`.
 

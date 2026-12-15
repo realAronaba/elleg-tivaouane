@@ -28,3 +28,20 @@ npm run admin:create -- prenom@exemple.sn "Prénom Nom" "mot-de-passe-long" mode
 ```
 
 Production : `npm run build && npm run start`. L'hébergement doit fournir Node.js et une base PostgreSQL.
+
+## Sécurité en production
+
+Le serveur refuse de démarrer avec une configuration dangereuse (variable manquante, mot de passe faible, base distante sans chiffrement). Liste de contrôle avant la mise en ligne :
+
+1. **Base de données** : créer les rôles limités avec `db/roles.sql` (après y avoir mis deux mots de passe aléatoires) ; l'application utilise `elleg_app`, les migrations `elleg_migration`. Définir `PGSSLMODE=require` (ou `verify-full`) pour une base distante. Fermer l'accès public au port PostgreSQL.
+2. **Comptes** : créer un compte nominatif par personne avec le rôle minimum, puis désactiver `admin@elleg.local` dans *Utilisateurs*.
+3. **HTTPS** obligatoire (certificat de l'hébergeur ou Let's Encrypt) et `NODE_ENV=production`.
+4. **Proxy** : l'adresse IP utilisée pour les limites anti-abus est la dernière de `X-Forwarded-For`. Si l'hébergeur place plusieurs proxys devant l'application, indiquer leur nombre dans `PROXY_SAUTS`.
+5. **Sauvegardes** quotidiennes chiffrées de la base, avec un test de restauration régulier.
+6. **Secrets** uniquement dans le gestionnaire de variables de l'hébergeur ; changer tout mot de passe qui a circulé dans un message.
+
+Tests de sécurité (sur une base de **test**, jamais celle de production) :
+```bash
+npm run build && npm run start   # dans un premier terminal
+npm run test:securite            # dans un second : en-têtes, injections, droits, force brute, spam, Academy
+```

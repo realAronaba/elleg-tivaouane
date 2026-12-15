@@ -5,6 +5,7 @@ import { IdeaStatusBadge } from '@/components/status';
 import { GROUPES, countPublicIdeas, listPublicIdeas } from '@/lib/data/ideas';
 import { getQuartiers } from '@/lib/data/quartiers';
 import { dateFr, pluriel } from '@/lib/format';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = { title: 'Citoyen' };
 export const dynamic = 'force-dynamic';
@@ -14,7 +15,7 @@ type Search = Promise<{ statut?: string; quartier?: string }>;
 export default async function CitoyenPage({ searchParams }: { searchParams: Search }) {
   const sp = await searchParams;
   const groupe = sp.statut && GROUPES[sp.statut] ? sp.statut : undefined;
-  const quartierId = Number(sp.quartier) || undefined;
+  const quartierId = entier(sp.quartier) || undefined;
   const [ideas, counts, quartiers] = await Promise.all([
     listPublicIdeas({ groupe, quartierId }),
     countPublicIdeas(quartierId),

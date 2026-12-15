@@ -6,13 +6,14 @@ import { pool } from '@/lib/db';
 import { ANNUAIRE_CATEGORIES } from '@/lib/constants';
 import { fail, formObject, optTxt, txt, type FormState } from '@/lib/forms';
 import { lirePhotos } from '@/lib/photos';
+import { garde } from '@/lib/securite';
 
 const Schema = z.object({
   nom: txt(2, 100, 'Le nom de l’activité'),
   responsable: txt(2, 80, 'Le nom du responsable'),
   metier: txt(2, 80, 'Le métier'),
   categorie: z.enum(Object.keys(ANNUAIRE_CATEGORIES) as [string, ...string[]], { error: 'Choisissez une catégorie.' }),
-  quartier_id: z.coerce.number({ error: 'Choisissez un quartier.' }).int().positive('Choisissez un quartier.'),
+  quartier_id: z.coerce.number({ error: 'Choisissez un quartier.' }).int().positive('Choisissez un quartier.').max(2_147_483_647),
   adresse: optTxt(160, 'L’adresse'),
   description: txt(20, 800, 'La description'),
   telephone: z
@@ -28,6 +29,9 @@ const Schema = z.object({
 export async function inscrireActivite(_: FormState, fd: FormData): Promise<FormState> {
   const parsed = Schema.safeParse(formObject(fd));
   if (!parsed.success) return fail(parsed.error);
+  // Champ piège et limite d'envois par adresse IP (après validation, pour ne pas compter les erreurs de saisie).
+  const bloque = await garde(fd, 'annuaire');
+  if (bloque) return bloque;
   const d = parsed.data;
   const { photos, erreur } = await lirePhotos(fd);
   if (erreur) return { status: 'error', message: 'Merci de corriger les points suivants :', fieldErrors: { photos: erreur } };

@@ -6,6 +6,7 @@ import { query, one } from '@/lib/db';
 import { charte, fail, optTxt, txt, type FormState } from '@/lib/forms';
 import { IDEA_THEMES } from '@/lib/constants';
 import { ensureVisitorId } from '@/lib/visitor';
+import { garde, incrementer, ipHachee } from '@/lib/securite';
 
 const IdeaSchema = z.object({
   titre: txt(8, 120, 'Le titre'),
@@ -13,7 +14,7 @@ const IdeaSchema = z.object({
   solution: optTxt(1500, 'La solution envisagée'),
   besoins: optTxt(800, 'Les besoins'),
   theme: z.enum(IDEA_THEMES as [string, ...string[]], { error: 'Choisissez un thème.' }),
-  quartier_id: z.coerce.number({ error: 'Choisissez un quartier.' }).int().positive('Choisissez un quartier.'),
+  quartier_id: z.coerce.number({ error: 'Choisissez un quartier.' }).int().positive('Choisissez un quartier.').max(2_147_483_647),
   auteur_nom: txt(2, 80, 'Votre nom ou pseudonyme'),
   auteur_contact: optTxt(120, 'Le contact'),
   charte,
@@ -22,6 +23,9 @@ const IdeaSchema = z.object({
 export async function deposerIdee(_: FormState, fd: FormData): Promise<FormState> {
   const parsed = IdeaSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return fail(parsed.error);
+  // Champ piège et limite d'envois par adresse IP (après validation, pour ne pas compter les erreurs de saisie).
+  const bloque = await garde(fd, 'idee');
+  if (bloque) return bloque;
   const d = parsed.data;
 
   // Dédoublonnage simple : même titre déjà déposé dans les 30 derniers jours.
@@ -48,7 +52,9 @@ export async function deposerIdee(_: FormState, fd: FormData): Promise<FormState
 
 export async function soutenirIdee(fd: FormData) {
   const id = Number(fd.get('idea_id'));
-  if (!Number.isInteger(id)) return;
+  if (!Number.isInteger(id) || id <= 0) return;
+  // Effacer ses cookies permet de soutenir à nouveau : on plafonne à 30 soutiens par heure et par adresse IP.
+  if ((await incrementer(`soutien:${await ipHachee()}`, 3600)) > 30) return;
   const visitor = await ensureVisitorId();
   const inserted = await query(
     `INSERT INTO idea_supports (idea_id, visitor_id)

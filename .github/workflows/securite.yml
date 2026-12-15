@@ -1,0 +1,51 @@
+# Vérifications à chaque envoi sur GitHub : types, audit des dépendances, compilation et tests de sécurité.
+name: Sécurité
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1' # chaque lundi : détecte les nouvelles failles publiées dans les dépendances
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: elleg_test
+          POSTGRES_USER: elleg_test
+          POSTGRES_PASSWORD: elleg_test_ci_uniquement
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U elleg_test" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGDATABASE: elleg_test
+      PGUSER: elleg_test
+      PGPASSWORD: elleg_test_ci_uniquement
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Audit des dépendances (failles connues de niveau élevé ou critique)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Vérification TypeScript
+        run: npm run lint
+      - name: Base de test (migrations et données de démonstration)
+        run: npm run db:setup
+      - run: npm run build
+      - name: Navigateur pour les tests
+        run: npx playwright install --with-deps chromium
+      - name: Tests de sécurité
+        run: npm run test:securite

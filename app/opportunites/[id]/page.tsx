@@ -5,17 +5,18 @@ import { Badge, Icon, Main, Notice } from '@/components/ui';
 import { OPP_PUBLICS, OPP_TYPES } from '@/lib/constants';
 import { getOpportunity } from '@/lib/data/catalog';
 import { dateFr, joursRestants } from '@/lib/format';
+import { entier } from '@/lib/valeurs';
 
 export const dynamic = 'force-dynamic';
 type Params = Promise<{ id: string }>;
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
-  const o = await getOpportunity(Number((await params).id) || 0);
+  const o = await getOpportunity(entier((await params).id));
   return { title: o?.titre ?? 'Annonce' };
 }
 
 export default async function OpportunitePage({ params }: { params: Params }) {
-  const o = await getOpportunity(Number((await params).id) || 0);
+  const o = await getOpportunity(entier((await params).id));
   if (!o || !o.publiee) notFound();
   const date = o.date_limite ?? o.date_evenement;
   const jours = date ? joursRestants(date) : null;

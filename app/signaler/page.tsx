@@ -6,6 +6,7 @@ import { Field, Main } from '@/components/ui';
 import { REPORT_CIBLES, REPORT_MOTIFS } from '@/lib/constants';
 import { one } from '@/lib/db';
 import { signaler } from './actions';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = { title: 'Signaler', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -45,7 +46,7 @@ async function describe(type: string, id: number): Promise<{ titre: string; href
 export default async function SignalerPage({ searchParams }: { searchParams: Promise<{ type?: string; id?: string }> }) {
   const sp = await searchParams;
   const type = sp.type ?? '';
-  const id = Number(sp.id);
+  const id = entier(sp.id);
   if (!(type in REPORT_CIBLES) || !id) notFound();
   const cible = await describe(type, id);
   if (!cible) notFound();

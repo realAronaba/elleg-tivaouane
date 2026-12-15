@@ -8,6 +8,7 @@ import { one, query } from '@/lib/db';
 import { fail, optTxt, txt, type FormState } from '@/lib/forms';
 import { getEnrollmentForVisitor, getFormationById, getQuestions } from '@/lib/data/formations';
 import { ensureVisitorId, getVisitorId } from '@/lib/visitor';
+import { garde } from '@/lib/securite';
 
 function newCode() {
   // Code lisible sans caractères ambigus (0/O, 1/I).
@@ -17,10 +18,10 @@ function newCode() {
 }
 
 const InscriptionSchema = z.object({
-  formation_id: z.coerce.number().int().positive(),
+  formation_id: z.coerce.number().int().positive().max(2_147_483_647),
   nom: txt(2, 80, 'Votre nom ou pseudonyme'),
   contact: optTxt(120, 'Le contact'),
-  quartier_id: z.coerce.number().int().positive().optional().or(z.literal('').transform(() => undefined)),
+  quartier_id: z.coerce.number().int().positive().max(2_147_483_647).optional().or(z.literal('').transform(() => undefined)),
   auto_eval_avant: z.coerce.number().int().min(1, 'Indiquez votre niveau actuel.').max(5),
   consentement: z.literal('on', { error: 'Merci d’accepter l’utilisation de vos données pour le suivi.' }),
 });
@@ -29,6 +30,9 @@ const InscriptionSchema = z.object({
 export async function inscrire(_: FormState, fd: FormData): Promise<FormState> {
   const parsed = InscriptionSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return fail(parsed.error);
+  // Champ piège et limite d'envois par adresse IP (après validation, pour ne pas compter les erreurs de saisie).
+  const bloque = await garde(fd, 'inscription');
+  if (bloque) return bloque;
   const d = parsed.data;
   const formation = await getFormationById(d.formation_id);
   if (!formation || !formation.publiee) return { status: 'error', message: 'Cette formation n’est plus disponible.' };
@@ -52,8 +56,14 @@ export async function inscrire(_: FormState, fd: FormData): Promise<FormState> {
 export async function terminerLecon(fd: FormData) {
   const formationId = Number(fd.get('formation_id'));
   const ordre = Number(fd.get('ordre'));
-  const slug = String(fd.get('slug'));
-  const total = Number(fd.get('total'));
+  if (!Number.isInteger(formationId) || formationId <= 0 || !Number.isInteger(ordre)) redirect('/academy');
+  const formation = await getFormationById(formationId);
+  if (!formation) redirect('/academy');
+  // Le nombre de leçons et le slug viennent de la base, jamais du formulaire.
+  const lecons = await query<{ ordre: number }>('SELECT ordre FROM lessons WHERE formation_id = $1', [formationId]);
+  const total = lecons.length;
+  const slug = formation.slug;
+  if (!lecons.some((l) => l.ordre === ordre)) redirect(`/academy/${slug}`);
   const enrollment = await getEnrollmentForVisitor(formationId, await getVisitorId());
   if (enrollment && !enrollment.lecons_terminees.includes(ordre)) {
     await query('UPDATE enrollments SET lecons_terminees = array_append(lecons_terminees, $1) WHERE id = $2', [ordre, enrollment.id]);
@@ -67,6 +77,7 @@ export type QuizState = FormState & { resultats?: { ok: boolean; bonne: number }
 
 export async function corrigerQuiz(_: QuizState, fd: FormData): Promise<QuizState> {
   const formationId = Number(fd.get('formation_id'));
+  if (!Number.isInteger(formationId) || formationId <= 0) return { status: 'error', message: 'Quiz introuvable.' };
   const questions = await getQuestions(formationId);
   if (!questions.length) return { status: 'error', message: 'Quiz introuvable.' };
 
@@ -75,13 +86,18 @@ export async function corrigerQuiz(_: QuizState, fd: FormData): Promise<QuizStat
 
   const resultats = questions.map((q, i) => ({ ok: Number(reponses[i]) === q.bonne_reponse, bonne: q.bonne_reponse }));
   const score = resultats.filter((r) => r.ok).length;
-  const autoEval = Number(fd.get('auto_eval_apres')) || null;
+  const ae = Number(fd.get('auto_eval_apres'));
+  const autoEval = Number.isInteger(ae) && ae >= 1 && ae <= 5 ? ae : null;
 
   const enrollment = await getEnrollmentForVisitor(formationId, await getVisitorId());
   let code: string | undefined;
   if (enrollment) {
-    const lessons = await one<{ n: number }>('SELECT count(*)::int AS n FROM lessons WHERE formation_id = $1', [formationId]);
-    const reussi = score / questions.length >= 0.5 && enrollment.lecons_terminees.length >= (lessons?.n ?? 0);
+    // Ne compte que les leçons qui existent vraiment (un numéro inventé ne doit pas valider le parcours).
+    const lessons = await one<{ total: number; faites: number }>(
+      'SELECT count(*)::int AS total, count(*) FILTER (WHERE ordre = ANY($2::int[]))::int AS faites FROM lessons WHERE formation_id = $1',
+      [formationId, enrollment.lecons_terminees],
+    );
+    const reussi = score / questions.length >= 0.5 && !!lessons && lessons.total > 0 && lessons.faites >= lessons.total;
     await query(
       `UPDATE enrollments SET quiz_score = GREATEST(coalesce(quiz_score, 0), $1), quiz_total = $2,
          auto_eval_apres = coalesce($3, auto_eval_apres),
