@@ -6,6 +6,7 @@ import { Chips, Empty, Icon, Main, Notice } from '@/components/ui';
 import { ANNUAIRE_CATEGORIES } from '@/lib/constants';
 import { countAnnuaire, listAnnuaire } from '@/lib/data/annuaire';
 import { getQuartiers } from '@/lib/data/quartiers';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = {
   title: 'Artisans & commerçants',
@@ -19,7 +20,7 @@ export default async function AnnuairePage({ searchParams }: { searchParams: Sea
   const sp = await searchParams;
   const q = sp.q?.trim().slice(0, 100) || undefined;
   const categorie = sp.categorie && sp.categorie in ANNUAIRE_CATEGORIES ? sp.categorie : undefined;
-  const quartier = Number(sp.quartier) || undefined;
+  const quartier = entier(sp.quartier) || undefined;
   const verifies = sp.verifies === '1';
   const [fiches, quartiers, stats] = await Promise.all([listAnnuaire({ q, categorie, quartier, verifies }), getQuartiers(), countAnnuaire()]);
 

@@ -10,12 +10,13 @@ import { getFichePro } from '@/lib/data/annuaire';
 import { getQuartiers } from '@/lib/data/quartiers';
 import { dateFr } from '@/lib/format';
 import { enregistrerPro, modererPro, supprimerPhotoPro, verifierPro } from '../../../actions';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = { title: 'Fiche annuaire' };
 
 export default async function AdminFicheProPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string }> }) {
   const user = await requireUser('annuaire');
-  const f = await getFichePro(Number((await params).id) || 0);
+  const f = await getFichePro(entier((await params).id));
   if (!f) notFound();
   const { ok } = await searchParams;
   const quartiers = await getQuartiers();

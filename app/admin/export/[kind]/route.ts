@@ -7,9 +7,9 @@ import { getIndicateurs, pct } from '@/lib/data/indicateurs';
 function csv(rows: (string | number | null | undefined)[][]) {
   const esc = (v: string | number | null | undefined) => {
     const s = v === null || v === undefined ? '' : String(v);
-    // Neutralise les formules (=, +, -, @) pour éviter l'injection dans un tableur.
-    const safe = /^[=+\-@]/.test(s) ? `'${s}` : s;
-    return /[";\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
+    // Neutralise les formules (=, +, -, @, tabulation, retour chariot) pour éviter l'injection dans un tableur (OWASP).
+    const safe = /^[=+\-@\t\r]/.test(s) ? `'${s}` : s;
+    return /[";\r\n]/.test(safe) ? `"${safe.replace(/"/g, '""')}"` : safe;
   };
   return '﻿' + rows.map((r) => r.map(esc).join(';')).join('\r\n');
 }

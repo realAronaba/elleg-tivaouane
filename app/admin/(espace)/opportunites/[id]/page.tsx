@@ -8,6 +8,7 @@ import { OPP_PUBLICS, OPP_TYPES } from '@/lib/constants';
 import { getOpportunity } from '@/lib/data/catalog';
 import { getQuartiers } from '@/lib/data/quartiers';
 import { enregistrerOpportunite } from '../../../actions';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = { title: 'Annonce' };
 
@@ -16,7 +17,7 @@ const iso = (d: Date | null | undefined) => (d ? new Date(d).toISOString().slice
 export default async function AdminOppPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string }> }) {
   await requireUser('contenus');
   const { id } = await params;
-  const o = id === 'nouveau' ? null : await getOpportunity(Number(id) || 0);
+  const o = id === 'nouveau' ? null : await getOpportunity(entier(id));
   if (id !== 'nouveau' && !o) notFound();
   const [quartiers, { ok }] = await Promise.all([getQuartiers(), searchParams]);
 

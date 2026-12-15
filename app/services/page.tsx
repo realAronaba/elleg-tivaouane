@@ -5,6 +5,7 @@ import { Badge, Chips, Empty, Icon, Main } from '@/components/ui';
 import { DOMAINES } from '@/lib/constants';
 import { getService, searchServices } from '@/lib/data/catalog';
 import { dateFr } from '@/lib/format';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = { title: 'Services' };
 export const dynamic = 'force-dynamic';
@@ -16,7 +17,7 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
   const q = sp.q?.trim().slice(0, 100) || undefined;
   const domaine = sp.domaine && sp.domaine in DOMAINES ? sp.domaine : undefined;
   const services = await searchServices({ q, domaine });
-  const requested = Number(sp.fiche);
+  const requested = entier(sp.fiche);
   const fiche = (requested && services.find((s) => s.id === requested)) || (requested ? await getService(requested) : null) || services[0];
 
   const link = (params: { domaine?: string; fiche?: number }) => {

@@ -7,13 +7,14 @@ import { requireUser } from '@/lib/auth';
 import { MODALITES, SUJETS } from '@/lib/constants';
 import { getFormationById, getLessons, getQuestions } from '@/lib/data/formations';
 import { enregistrerFormation } from '../../../actions';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = { title: 'Formation' };
 
 export default async function AdminFormationPage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string }> }) {
   await requireUser('formations');
   const { id } = await params;
-  const f = id === 'nouveau' ? null : await getFormationById(Number(id) || 0);
+  const f = id === 'nouveau' ? null : await getFormationById(entier(id));
   if (id !== 'nouveau' && !f) notFound();
   const [lessons, questions, { ok }] = await Promise.all([f ? getLessons(f.id) : [], f ? getQuestions(f.id) : [], searchParams]);
 

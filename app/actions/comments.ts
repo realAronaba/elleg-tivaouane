@@ -3,10 +3,11 @@
 import { z } from 'zod';
 import { one, query } from '@/lib/db';
 import { charte, fail, txt, type FormState } from '@/lib/forms';
+import { garde } from '@/lib/securite';
 
 const CommentSchema = z.object({
   cible_type: z.enum(['idea', 'reflection']),
-  cible_id: z.coerce.number().int().positive(),
+  cible_id: z.coerce.number().int().positive().max(2_147_483_647),
   auteur_nom: txt(2, 80, 'Votre nom ou pseudonyme'),
   contenu: txt(5, 1200, 'Votre message'),
   charte,
@@ -16,6 +17,9 @@ const CommentSchema = z.object({
 export async function commenter(_: FormState, fd: FormData): Promise<FormState> {
   const parsed = CommentSchema.safeParse(Object.fromEntries(fd));
   if (!parsed.success) return fail(parsed.error);
+  // Champ piège et limite d'envois par adresse IP (après validation, pour ne pas compter les erreurs de saisie).
+  const bloque = await garde(fd, 'commentaire');
+  if (bloque) return bloque;
   const d = parsed.data;
   const table = d.cible_type === 'idea' ? 'ideas' : 'reflections';
   const cible = await one(`SELECT id FROM ${table} WHERE id = $1 AND moderation = 'publiee'`, [d.cible_id]);

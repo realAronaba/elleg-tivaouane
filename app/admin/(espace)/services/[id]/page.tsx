@@ -7,13 +7,14 @@ import { requireUser } from '@/lib/auth';
 import { DOMAINES } from '@/lib/constants';
 import { getService } from '@/lib/data/catalog';
 import { enregistrerService } from '../../../actions';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = { title: 'Fiche service' };
 
 export default async function AdminServicePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string }> }) {
   await requireUser('contenus');
   const { id } = await params;
-  const s = id === 'nouveau' ? null : await getService(Number(id) || 0);
+  const s = id === 'nouveau' ? null : await getService(entier(id));
   if (id !== 'nouveau' && !s) notFound();
   const { ok } = await searchParams;
   const today = new Date().toISOString().slice(0, 10);

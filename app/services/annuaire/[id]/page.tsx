@@ -6,13 +6,14 @@ import { Icon, Main } from '@/components/ui';
 import { ANNUAIRE_CATEGORIES } from '@/lib/constants';
 import { getFichePro } from '@/lib/data/annuaire';
 import { dateFr } from '@/lib/format';
+import { entier } from '@/lib/valeurs';
 
 export const dynamic = 'force-dynamic';
 
 type Params = Promise<{ id: string }>;
 
 async function fichePublique(idTxt: string) {
-  const id = Number(idTxt);
+  const id = entier(idTxt);
   if (!Number.isInteger(id) || id <= 0) return null;
   const f = await getFichePro(id);
   return f && f.moderation === 'publiee' ? f : null;

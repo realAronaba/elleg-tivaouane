@@ -9,12 +9,13 @@ import { CRITERES, IDEA_STATUTS } from '@/lib/constants';
 import { getIdea, getQualifications } from '@/lib/data/ideas';
 import { dateFr } from '@/lib/format';
 import { deciderIdee, qualifierIdee } from '../../../actions';
+import { entier } from '@/lib/valeurs';
 
 export const metadata: Metadata = { title: 'Qualifier une idée' };
 
 export default async function AdminIdeePage({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ ok?: string }> }) {
   const user = await requireUser('qualifier');
-  const idea = await getIdea(Number((await params).id) || 0);
+  const idea = await getIdea(entier((await params).id));
   if (!idea) notFound();
   const qualifs = await getQualifications(idea.id);
   const { ok } = await searchParams;

@@ -6,7 +6,10 @@ import { redirect } from 'next/navigation';
 import { one, query } from './db';
 import type { Role } from './constants';
 
-const COOKIE = 'elleg_session';
+// En production, le préfixe __Host- oblige le navigateur à n'accepter ce cookie qu'en HTTPS,
+// pour ce domaine exact (pas de sous-domaine) et sur tout le site : il ne peut pas être écrasé.
+const PROD = process.env.NODE_ENV === 'production';
+const COOKIE = PROD ? '__Host-elleg_session' : 'elleg_session';
 const DUREE_JOURS = 7;
 
 export type User = { id: number; email: string; nom: string; role: Role };
@@ -49,8 +52,9 @@ export async function login(email: string, password: string): Promise<User | nul
   await query('DELETE FROM sessions WHERE expires_at < now()');
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    // Strict : le cookie du back-office n'est jamais envoyé depuis un autre site.
+    sameSite: 'strict',
+    secure: PROD,
     path: '/',
     maxAge: DUREE_JOURS * 86400,
   });

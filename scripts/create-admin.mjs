@@ -21,5 +21,7 @@ await db.query(
    ON CONFLICT (email) DO UPDATE SET nom = EXCLUDED.nom, password_hash = EXCLUDED.password_hash, role = EXCLUDED.role, actif = true`,
   [email, nom, hash, role],
 );
+// Mot de passe ou rôle changé : les sessions ouvertes de ce compte sont fermées.
+await db.query('DELETE FROM sessions WHERE user_id = (SELECT id FROM users WHERE email = lower($1))', [email]);
 console.log(`Compte ${email} (${role}) prêt.`);
 await db.end();
