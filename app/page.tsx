@@ -69,13 +69,33 @@ export default async function HomePage() {
             ))}
           </dl>
         </div>
-        <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/accueil.jpg"
-            alt="Tivaouane demain : rue arborée, panneaux solaires et la grande mosquée en arrière-plan"
-            className="w-full h-72 lg:h-80 object-cover object-top rounded-lg border border-light-primary-container bg-light-primary-container"
-          />
+        <div className="lg:col-span-5">
+          <figure className="vision-carte">
+            <div className="vision-carte__cadre">
+              <picture>
+                <source type="image/webp" srcSet="/images/vision-mosquee-carte-960.webp 960w, /images/vision-mosquee-carte-1430.webp 1430w" sizes="(min-width: 1024px) 40vw, 100vw" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/vision-mosquee-carte-960.jpg"
+                  srcSet="/images/vision-mosquee-carte-960.jpg 960w, /images/vision-mosquee-carte-1430.jpg 1430w"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  width={1430}
+                  height={1072}
+                  alt="Vue aérienne imaginée de Tivaouane : la grande mosquée aux coupoles dorées et ses minarets, entourée de quartiers arborés au coucher du soleil"
+                  className="vision-carte__image"
+                />
+              </picture>
+              <span className="vision-carte__reflet" aria-hidden="true" />
+              <span className="vision-carte__voile" aria-hidden="true" />
+            </div>
+            <span className="vision-carte__puce vision-carte__puce--haut" aria-hidden="true">
+              <span><Icon name="auto_awesome" /></span> Vision 2035
+            </span>
+            <figcaption className="vision-carte__legende">
+              <strong className="font-title text-title-md">Tivaouane demain</strong>
+              <span className="font-body text-body-sm">La ville que nous imaginons ensemble</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
