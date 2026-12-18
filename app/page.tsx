@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Icon, Main } from '@/components/ui';
+import { HeroVision } from '@/components/HeroVision';
 import { one } from '@/lib/db';
 
 export const dynamic = 'force-dynamic';
@@ -20,8 +21,10 @@ export default async function HomePage() {
       (SELECT count(*)::int FROM ideas WHERE moderation = 'publiee' AND statut = 'retenue') AS retenues`);
 
   return (
+    <>
+    <HeroVision />
     <Main>
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center bg-light-primary text-light-on-primary rounded-xl p-gutter-lg md:p-gutter-xl">
+      <section id="plateforme" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center bg-light-primary text-light-on-primary rounded-xl p-gutter-lg md:p-gutter-xl">
         <div className="lg:col-span-7 flex flex-col gap-gutter-lg">
           <div className="flex flex-wrap items-center gap-gutter-sm">
             <span className="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-md">Tivaouane · Phase pilote</span>
@@ -154,5 +157,6 @@ export default async function HomePage() {
         ))}
       </section>
     </Main>
+    </>
   );
 }
