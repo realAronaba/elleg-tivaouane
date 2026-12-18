@@ -73,15 +73,15 @@ export default async function HomePage() {
           <figure className="vision-carte">
             <div className="vision-carte__cadre">
               <picture>
-                <source type="image/webp" srcSet="/images/vision-mosquee-carte-960.webp 960w, /images/vision-mosquee-carte-1430.webp 1430w" sizes="(min-width: 1024px) 40vw, 100vw" />
+                <source type="image/webp" srcSet="/images/gare-tivaouane-960.webp 960w, /images/gare-tivaouane-1360.webp 1360w" sizes="(min-width: 1024px) 40vw, 100vw" />
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/images/vision-mosquee-carte-960.jpg"
-                  srcSet="/images/vision-mosquee-carte-960.jpg 960w, /images/vision-mosquee-carte-1430.jpg 1430w"
+                  src="/images/gare-tivaouane-960.jpg"
+                  srcSet="/images/gare-tivaouane-960.jpg 960w, /images/gare-tivaouane-1360.jpg 1360w"
                   sizes="(min-width: 1024px) 40vw, 100vw"
-                  width={1430}
-                  height={1072}
-                  alt="Vue aérienne imaginée de Tivaouane : la grande mosquée aux coupoles dorées et ses minarets, entourée de quartiers arborés au coucher du soleil"
+                  width={1360}
+                  height={1020}
+                  alt="L’ancienne gare ferroviaire de Tivaouane : bâtiment à étage avec véranda, arche en fer forgé vert et toits de tuiles"
                   className="vision-carte__image"
                 />
               </picture>
@@ -89,11 +89,11 @@ export default async function HomePage() {
               <span className="vision-carte__voile" aria-hidden="true" />
             </div>
             <span className="vision-carte__puce vision-carte__puce--haut" aria-hidden="true">
-              <span><Icon name="auto_awesome" /></span> Vision 2035
+              <span><Icon name="train" /></span> Patrimoine
             </span>
             <figcaption className="vision-carte__legende">
-              <strong className="font-title text-title-md">Tivaouane demain</strong>
-              <span className="font-body text-body-sm">La ville que nous imaginons ensemble</span>
+              <strong className="font-title text-title-md">L’ancienne gare de Tivaouane</strong>
+              <span className="font-body text-body-sm">Un patrimoine à faire revivre ensemble</span>
             </figcaption>
           </figure>
         </div>

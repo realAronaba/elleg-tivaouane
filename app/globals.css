@@ -114,7 +114,7 @@
   .hero-vision__image { transform: scale(1.06); }
 }
 
-/* Carte « Vision » de la section slogan de l'accueil : image en relief qui flotte (voir app/page.tsx). */
+/* Carte « Patrimoine » de la section slogan de l'accueil : image en relief qui flotte (voir app/page.tsx). */
 .vision-carte { position: relative; perspective: 1200px; margin: 0; padding: 1rem 0.5rem 1.5rem; }
 .vision-carte::before {
   content: ""; position: absolute; inset: 12% 8% 0; border-radius: 1.5rem; z-index: 0;
