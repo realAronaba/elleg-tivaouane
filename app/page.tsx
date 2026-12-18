@@ -69,13 +69,33 @@ export default async function HomePage() {
             ))}
           </dl>
         </div>
-        <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/images/accueil.jpg"
-            alt="Tivaouane demain : rue arborée, panneaux solaires et la grande mosquée en arrière-plan"
-            className="w-full h-72 lg:h-80 object-cover object-top rounded-lg border border-light-primary-container bg-light-primary-container"
-          />
+        <div className="lg:col-span-5">
+          <figure className="vision-carte">
+            <div className="vision-carte__cadre">
+              <picture>
+                <source type="image/webp" srcSet="/images/gare-tivaouane-960.webp 960w, /images/gare-tivaouane-1360.webp 1360w" sizes="(min-width: 1024px) 40vw, 100vw" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/images/gare-tivaouane-960.jpg"
+                  srcSet="/images/gare-tivaouane-960.jpg 960w, /images/gare-tivaouane-1360.jpg 1360w"
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  width={1360}
+                  height={1020}
+                  alt="L’ancienne gare ferroviaire de Tivaouane : bâtiment à étage avec véranda, arche en fer forgé vert et toits de tuiles"
+                  className="vision-carte__image"
+                />
+              </picture>
+              <span className="vision-carte__reflet" aria-hidden="true" />
+              <span className="vision-carte__voile" aria-hidden="true" />
+            </div>
+            <span className="vision-carte__puce vision-carte__puce--haut" aria-hidden="true">
+              <span><Icon name="train" /></span> Patrimoine
+            </span>
+            <figcaption className="vision-carte__legende">
+              <strong className="font-title text-title-md">L’ancienne gare de Tivaouane</strong>
+              <span className="font-body text-body-sm">Un patrimoine à faire revivre ensemble</span>
+            </figcaption>
+          </figure>
         </div>
       </section>
 
