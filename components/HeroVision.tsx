@@ -115,7 +115,7 @@ export function HeroVision() {
           <span aria-hidden="true" className="material-symbols-outlined">south</span>
         </a>
       </div>
-      <p className="sr-only">Animation : survol en 3D de la grande mosquée de Tivaouane imaginée demain, dômes dorés et minarets blancs, entourée de quartiers de maisons, de palmiers et de nouveaux immeubles, au coucher du soleil.</p>
+      <p className="sr-only">Animation : survol en 3D de la grande mosquée de Tivaouane imaginée demain, dômes dorés et minarets blancs, entourée de quartiers de maisons, de palmiers et de nouveaux immeubles, avec des avenues en étoile qui y mènent de toute la ville, au coucher du soleil.</p>
     </section>
   );
 }
