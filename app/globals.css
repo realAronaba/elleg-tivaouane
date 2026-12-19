@@ -114,7 +114,7 @@
   .hero-vision__image { transform: scale(1.06); }
 }
 
-/* Carte « Patrimoine » de la section slogan de l'accueil : image en relief qui flotte (voir app/page.tsx). */
+/* Carte « Vision 2035 » (vidéo de la gare) de la section slogan de l'accueil : image en relief qui flotte (voir app/page.tsx). */
 .vision-carte { position: relative; perspective: 1200px; margin: 0; padding: 1rem 0.5rem 1.5rem; }
 .vision-carte::before {
   content: ""; position: absolute; inset: 12% 8% 0; border-radius: 1.5rem; z-index: 0;
@@ -139,11 +139,9 @@
   background: linear-gradient(115deg, transparent 35%, rgba(255,244,214,.6) 50%, transparent 65%);
   background-size: 300% 100%; animation: vision-carte-balayage 7s ease-in-out 1.5s infinite;
 }
-.vision-carte__voile { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(0,36,44,.85), rgba(0,36,44,.15) 38%, transparent 55%); }
 .vision-carte__legende {
-  position: absolute; z-index: 2; left: 1.75rem; bottom: 2.5rem; right: 1.75rem;
-  display: flex; flex-direction: column; gap: .15rem; color: #fff; text-shadow: 0 2px 12px rgba(0,20,26,.7);
-  transform: translateZ(40px);
+  position: relative; z-index: 2; margin-top: 1rem; padding-left: .25rem;
+  display: flex; flex-direction: column; gap: .15rem; color: #fff;
 }
 .vision-carte__puce {
   position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .4rem;
@@ -153,6 +151,8 @@
   animation: vision-carte-puce 6s ease-in-out infinite alternate;
 }
 .vision-carte__puce--haut { top: 0; right: 0; }
+/* la vidéo bouge déjà : pas de zoom lent par-dessus */
+.vision-carte__image--video { animation: none; display: block; }
 @keyframes vision-carte-entree { from { opacity: 0; transform: rotateY(-24deg) rotateX(10deg) translateY(30px) scale(.92); } }
 @keyframes vision-carte-flotte {
   0%, 100% { transform: rotateY(-8deg) rotateX(4deg) translateY(0); }
