@@ -63,7 +63,7 @@ export type Opportunity = {
 // Une annonce est active tant que sa date limite (ou la date de l'événement) n'est pas passée.
 const ACTIVE = `coalesce(o.date_limite, o.date_evenement, current_date) >= current_date`;
 
-export async function listOpportunities(opts: { type?: string; public?: string; all?: boolean }) {
+export async function listOpportunities(opts: { type?: string; public?: string; all?: boolean; limite?: number }) {
   const where: string[] = [];
   const params: unknown[] = [];
   if (!opts.all) where.push('o.publiee', ACTIVE);
@@ -75,10 +75,11 @@ export async function listOpportunities(opts: { type?: string; public?: string; 
     params.push(opts.public);
     where.push(`(o.public = $${params.length} OR o.public = 'tous')`);
   }
+  params.push(opts.limite ?? null); // LIMIT NULL = sans limite
   return query<Opportunity>(
     `SELECT o.*, q.nom AS quartier FROM opportunities o LEFT JOIN quartiers q ON q.id = o.quartier_id
      ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-     ORDER BY coalesce(o.date_limite, o.date_evenement) NULLS LAST`,
+     ORDER BY coalesce(o.date_limite, o.date_evenement) NULLS LAST LIMIT $${params.length}`,
     params,
   );
 }
@@ -116,14 +117,15 @@ const REFL = `
     (SELECT count(*)::int FROM comments c WHERE c.cible_type = 'reflection' AND c.cible_id = r.id AND c.moderation = 'publiee') AS nb_contributions
   FROM reflections r LEFT JOIN quartiers q ON q.id = r.quartier_id`;
 
-export async function listReflections(opts: { theme?: string }) {
+export async function listReflections(opts: { theme?: string; limite?: number }) {
   const params: unknown[] = [];
   let where = "WHERE r.moderation = 'publiee'";
   if (opts.theme) {
     params.push(opts.theme);
     where += ` AND r.theme = $1`;
   }
-  return query<Reflection>(`${REFL} ${where} ORDER BY r.created_at DESC`, params);
+  params.push(opts.limite ?? null); // LIMIT NULL = sans limite
+  return query<Reflection>(`${REFL} ${where} ORDER BY r.created_at DESC LIMIT $${params.length}`, params);
 }
 
 export const getReflection = (id: number) => one<Reflection>(`${REFL} WHERE r.id = $1`, [id]);

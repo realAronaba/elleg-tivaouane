@@ -20,7 +20,7 @@ export default async function CapSurDemainPage({ searchParams }: { searchParams:
       <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
         <div className="lg:col-span-7 flex flex-col gap-gutter-md">
           <span className="eyebrow">Réflexions &amp; propositions citoyennes</span>
-          <h1 className="font-display text-display-md-mobile md:text-display-md text-balance">Cap sur Demain : construire le Tivaouane de demain</h1>
+          <h1 className="font-display text-display-md-mobile md:text-display-md text-balance">Cap sur Demain : construire le Tivaouane de demain</h1>
           <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
             Un espace ouvert pour partager vos réflexions de fond, débattre des priorités du territoire et formuler des propositions concrètes pour l’avenir de Tivaouane.
           </p>
@@ -35,10 +35,10 @@ export default async function CapSurDemainPage({ searchParams }: { searchParams:
         <div className="lg:col-span-5">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/cap-sur-demain.jpg"
-            alt="Illustration d’un Tivaouane durable et accueillant"
+            src="/images/demain-grande-mosquee.jpg"
+            alt="Illustration : demain, une avenue piétonne arborée de Tivaouane mène à la grande mosquée"
             loading="lazy"
-            className="w-full h-64 object-cover rounded-lg border border-light-outline-variant bg-light-surface-container"
+            className="w-full aspect-[4/3] object-cover rounded-lg border border-light-outline-variant bg-light-surface-container"
           />
         </div>
       </section>

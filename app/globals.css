@@ -26,95 +26,37 @@
 
 :focus-visible { outline: 2px solid #8C5000; outline-offset: 2px; }
 
-/* Bandeau « Vision » de l'accueil : image plein écran en 3D (voir components/HeroVision.tsx). */
+/* Ouverture de l'accueil : vidéo plein écran (voir components/HeroVision.tsx). */
 .hero-vision {
-  --rx: 0deg; --ry: 0deg; --mx: 50%; --my: 50%; --scroll: 0;
-  position: relative; overflow: hidden; isolation: isolate;
-  min-height: min(92svh, 980px); display: flex; align-items: flex-end;
-  background: #002a33; color: #fff;
+  --scroll: 0;
+  position: relative; overflow: hidden; isolation: isolate; color: #fff; background: #002a33;
+  min-height: min(calc(100svh - 73px), 1000px); display: flex; align-items: flex-end;
 }
-.hero-vision__scene { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 40%; }
-.hero-vision__plan {
-  position: absolute; inset: -6%; transform-style: preserve-3d;
-  transform: translateY(calc(var(--scroll) * 18%)) rotateX(var(--rx)) rotateY(var(--ry)) scale(calc(1.04 + var(--scroll) * 0.12));
-  will-change: transform;
-}
-.hero-vision__image {
-  width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%;
-  transform-origin: 50% 62%;
-  animation: hero-vision-envol 9s cubic-bezier(.22,.61,.36,1) both, hero-vision-respire 18s ease-in-out 9s infinite alternate;
-}
-.hero-vision__reflet {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
-  background:
-    radial-gradient(40% 35% at var(--mx) var(--my), rgba(255,226,160,.55), transparent 70%),
-    linear-gradient(115deg, transparent 35%, rgba(255,240,200,.35) 50%, transparent 65%);
-  background-size: 100% 100%, 300% 100%;
-  animation: hero-vision-balayage 9s ease-in-out 1.5s infinite;
-}
-.hero-vision__grille {
-  position: absolute; left: -20%; right: -20%; bottom: -10%; height: 55%;
-  transform: perspective(600px) rotateX(62deg); transform-origin: 50% 100%;
-  background-image:
-    linear-gradient(rgba(122,224,255,.35) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(122,224,255,.35) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 80%);
-  mask-image: linear-gradient(to top, rgba(0,0,0,.9), transparent 80%);
-  opacity: .28; mix-blend-mode: screen;
-  animation: hero-vision-grille 6s linear infinite;
+.hero-vision__video {
+  position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover;
+  transform: translateY(calc(var(--scroll) * 22%)) scale(calc(1 + var(--scroll) * .1));
 }
 .hero-vision__voile {
-  position: absolute; inset: 0;
+  position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(to top, rgba(0,42,51,.92) 0%, rgba(0,67,82,.45) 26%, transparent 52%),
-    linear-gradient(to right, rgba(0,42,51,.6) 0%, rgba(0,42,51,.25) 40%, transparent 62%),
-    linear-gradient(to bottom, rgba(0,42,51,.45), transparent 22%);
+    linear-gradient(to top, rgba(0,32,40,.94) 0%, rgba(0,42,51,.72) 34%, rgba(0,42,51,.15) 68%, transparent 100%),
+    linear-gradient(to right, rgba(0,32,40,.55), transparent 65%);
 }
 .hero-vision__contenu {
-  position: relative; z-index: 1; width: 100%; max-width: 80rem; margin: 0 auto;
-  padding: 0 1.5rem 3rem; display: flex; flex-direction: column; gap: 1.25rem;
-  transform: translateY(calc(var(--scroll) * -40px)); opacity: calc(1 - var(--scroll) * 1.4);
-  animation: hero-vision-texte 1.4s cubic-bezier(.22,.61,.36,1) .4s backwards;
+  width: 100%; max-width: 80rem; margin: 0 auto; padding: 8rem 1.5rem 5.5rem;
+  display: flex; flex-direction: column; gap: 1.25rem;
 }
-.hero-vision__contenu p:first-of-type { text-shadow: 0 2px 24px rgba(0,30,38,.6); }
-.hero-vision__badge {
-  align-self: flex-start; padding: .35rem .9rem; border-radius: 999px;
-  font-family: 'IBM Plex Mono', monospace; font-size: .8rem; letter-spacing: .04em;
-  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+.hero-vision__verre {
+  color: #fff; background: rgba(0,42,51,.55); border: 1px solid rgba(255,255,255,.45);
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
-.hero-vision__suite {
-  align-self: flex-start; display: inline-flex; align-items: center; gap: .5rem; margin-top: .5rem;
-  padding: .75rem 1.25rem; border-radius: .5rem; font-weight: 600;
-  background: #FFB866; color: #2E1A00; transition: transform .2s ease, box-shadow .2s ease;
+.hero-vision__verre:hover { background: rgba(0,42,51,.8); }
+.hero-vision__commandes { position: absolute; right: 1.5rem; bottom: 1.5rem; display: flex; gap: .5rem; }
+.hero-vision__commandes button {
+  width: 44px; height: 44px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 22px;
 }
-.hero-vision__suite:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(255,184,102,.35); }
-.hero-vision__suite .material-symbols-outlined { animation: hero-vision-fleche 1.8s ease-in-out infinite; }
-@media (min-width: 768px) { .hero-vision__contenu { padding: 0 2rem 4.5rem; } }
-
-@keyframes hero-vision-envol {
-  from { transform: scale(1.3) translate3d(0, 4%, 0); filter: saturate(.7) brightness(.75); }
-  to   { transform: scale(1.06) translate3d(0, 0, 0); filter: none; }
-}
-@keyframes hero-vision-respire {
-  from { transform: scale(1.06) translate3d(0, 0, 0); }
-  to   { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
-}
-@keyframes hero-vision-balayage {
-  0%, 100% { background-position: 0 0, 120% 0; }
-  50% { background-position: 0 0, -20% 0; }
-}
-@keyframes hero-vision-grille { from { background-position: 0 0, 0 0; } to { background-position: 0 64px, 0 0; } }
-@keyframes hero-vision-texte { from { opacity: 0; transform: translateY(30px); } }
-@keyframes hero-vision-fleche { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-vision__image, .hero-vision__reflet, .hero-vision__grille, .hero-vision__contenu, .hero-vision__suite .material-symbols-outlined { animation: none !important; }
-  .hero-vision__image { transform: scale(1.06); }
-}
-
-/* Carte « Vision 2035 » (vidéo de la gare) de la section slogan de l'accueil : image en relief qui flotte (voir app/page.tsx). */
+.hero-vision :focus-visible { outline-color: #FFB866; }
+/* Carte vidéo de la gare, sur l’accueil : image en relief qui flotte (voir app/page.tsx). */
 .vision-carte { position: relative; perspective: 1200px; margin: 0; padding: 1rem 0.5rem 1.5rem; }
 .vision-carte::before {
   content: ""; position: absolute; inset: 12% 8% 0; border-radius: 1.5rem; z-index: 0;
@@ -134,23 +76,10 @@
   width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; transform-origin: 50% 60%;
   animation: vision-carte-zoom 22s ease-in-out infinite alternate;
 }
-.vision-carte__reflet {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
-  background: linear-gradient(115deg, transparent 35%, rgba(255,244,214,.6) 50%, transparent 65%);
-  background-size: 300% 100%; animation: vision-carte-balayage 7s ease-in-out 1.5s infinite;
-}
 .vision-carte__legende {
   position: relative; z-index: 2; margin-top: 1rem; padding-left: .25rem;
   display: flex; flex-direction: column; gap: .15rem; color: #fff;
 }
-.vision-carte__puce {
-  position: absolute; z-index: 2; display: inline-flex; align-items: center; gap: .4rem;
-  padding: .35rem .85rem; border-radius: 999px; color: #2E1A00; background: #FFB866;
-  font-family: 'IBM Plex Mono', monospace; font-size: .78rem; letter-spacing: .04em;
-  box-shadow: 0 10px 24px -8px rgba(0,0,0,.45);
-  animation: vision-carte-puce 6s ease-in-out infinite alternate;
-}
-.vision-carte__puce--haut { top: 0; right: 0; }
 /* la vidéo bouge déjà : pas de zoom lent par-dessus */
 .vision-carte__image--video { animation: none; display: block; }
 @keyframes vision-carte-entree { from { opacity: 0; transform: rotateY(-24deg) rotateX(10deg) translateY(30px) scale(.92); } }
@@ -159,11 +88,9 @@
   50% { transform: rotateY(-3deg) rotateX(2deg) translateY(-8px); }
 }
 @keyframes vision-carte-zoom { from { transform: scale(1.04); } to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); } }
-@keyframes vision-carte-balayage { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
 @keyframes vision-carte-halo { from { opacity: .55; transform: scale(.95); } to { opacity: 1; transform: scale(1.05); } }
-@keyframes vision-carte-puce { from { transform: translateY(0); } to { transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) {
-  .vision-carte__cadre, .vision-carte__image, .vision-carte__reflet, .vision-carte::before, .vision-carte__puce { animation: none !important; }
+  .vision-carte__cadre, .vision-carte__image, .vision-carte::before { animation: none !important; }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -34,7 +34,7 @@ const SELECT = `
   LEFT JOIN quartiers q ON q.id = a.quartier_id
   LEFT JOIN users u ON u.id = a.verifie_par`;
 
-export async function listAnnuaire(opts: { q?: string; categorie?: string; quartier?: number; verifies?: boolean; moderation?: string; all?: boolean }) {
+export async function listAnnuaire(opts: { q?: string; categorie?: string; quartier?: number; verifies?: boolean; moderation?: string; all?: boolean; limite?: number }) {
   const where: string[] = [];
   const params: unknown[] = [];
   const add = (sql: string, v: unknown) => {
@@ -51,8 +51,9 @@ export async function listAnnuaire(opts: { q?: string; categorie?: string; quart
     const n = params.length;
     where.push(`(a.recherche @@ websearch_to_tsquery('french', $${n}) OR a.nom ILIKE '%' || $${n} || '%' OR a.metier ILIKE '%' || $${n} || '%')`);
   }
+  params.push(opts.limite ?? null); // LIMIT NULL = sans limite
   const sql = `${SELECT} ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
-    ORDER BY ${opts.all ? "(a.moderation = 'en_attente') DESC, a.created_at DESC" : 'a.verifie DESC, a.nom'}`;
+    ORDER BY ${opts.all ? "(a.moderation = 'en_attente') DESC, a.created_at DESC" : 'a.verifie DESC, a.nom'} LIMIT $${params.length}`;
   return query<FichePro>(sql, params);
 }
 

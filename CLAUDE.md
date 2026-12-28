@@ -26,10 +26,10 @@ node scripts/fetch-images.mjs   # (optionnel) télécharge des images distantes 
 - `app/**/actions.ts` : server actions (validation avec zod ou les helpers de `lib/forms.ts`).
 - `app/admin/` : back-office. `connexion/`, `(espace)/` (pages protégées), `actions.ts`, `export/[kind]/route.ts` (CSV).
 - `lib/` : `db.ts` (pool `pg`, `query`, `one`), `auth.ts` (sessions, RBAC `PERMISSIONS`, `requireUser`, `audit`), `visitor.ts` (cookie anonyme `elleg_vid`), `constants.ts` (statuts, thèmes, critères), `format.ts`, `nav.ts`, `data/*` (requêtes SQL par domaine).
-- `components/` : `SiteHeader`, `SiteFooter`, `ui.tsx` (Badge, Icon, PageHeader, Notice…), `ActionForm` (formulaires avec `useActionState`), `admin.tsx`.
+- `components/` : `SiteHeader`, `SiteFooter`, `ui.tsx` (Badge, Icon, PageHeader, Notice…), `HeroVision` (vidéo de l'accueil), `ActionForm` (formulaires avec `useActionState`), `admin.tsx`.
 - `db/migrations/NNN_nom.sql` : schéma SQL, appliqué dans l'ordre et suivi dans `schema_migrations`. `scripts/seed.mjs` est idempotent.
 - `design/stitch/` : exports Stitch d'origine (référence visuelle, ne pas servir). `design/DESIGN.md` : design system.
-- `public/` : logos, favicon, manifest, `images/` (illustration « Vision Tivaouane 2035 »).
+- `public/` : logos, favicon, manifest, `images/`, `videos/` (survol 3D de la mosquée et gare, versions 480 et 720).
 
 ## Règles métier
 
@@ -40,11 +40,13 @@ node scripts/fetch-images.mjs   # (optionnel) télécharge des images distantes 
 - Qualification d'une idée : grille de 8 critères notés de 0 à 3 (`CRITERES` dans `lib/constants.ts`).
 - Les actions du back-office sont tracées avec `audit()`. Vérifier les droits avec `requireUser('permission')` dans chaque page et chaque action.
 - **Le Lab / « Réaliser » a été supprimé** (projets, jalons, preuves). Ne pas le réintroduire, et ignorer ces parties du cahier des charges.
-- Les titres de page n'ont pas le préfixe « ËLLËG ». Le logo de l'en-tête affiche « ËLLËG / Tivaouane », sans « 2035+ ».
+- Les titres de page n'ont pas le préfixe « ËLLËG ». Le logo de l'en-tête affiche « ËLLËG / Tivaouane ».
+- **Aucune mention de « 2035 » ni de « Vision 2035 »** sur le site (demande du porteur du projet) : écrire « demain ». Les exports `design/stitch/` d'origine ne font pas foi sur ce point.
 
 ## Design
 
 - Tailwind v3 avec les jetons Stitch (`tailwind.config.js`) : couleurs `light-*` (sarcelle `light-primary` #004352, safran `light-secondary` #8C5000), espacements `gutter-*`, polices Bricolage Grotesque (titres), DM Sans (texte), IBM Plex Mono (libellés), icônes Material Symbols.
+- **Garder le style Stitch** (demande du porteur du projet) : fond clair, cartes blanches à bordure fine, couleurs d'origine. Pas de grands aplats de couleur ni de titres géants. Pas de fontaine ni de point d'eau dans l'illustration de l'accueil.
 - Réutiliser les classes de `app/globals.css` (`btn-primary`, `btn-secondary`, `card`, `panel`, `input`, `chip`, `eyebrow`…) et les composants de `components/ui.tsx` avant d'en créer de nouveaux.
 - Les icônes Material Symbols forcent `display:inline-block`. Pour les afficher ou les masquer, les envelopper dans un `<span>`.
 - Interface mobile d'abord et accessible : libellés de formulaire, contrastes AA, focus visible, pas d'information portée par la couleur seule.
