@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Badge, Bridge, Chips, Empty, Main, PageHeader } from '@/components/ui';
+import { EntetePilier } from '@/components/Pilier';
+import { Badge, Bridge, Chips, Empty, Main } from '@/components/ui';
 import { SUJETS, SUJET_COURT } from '@/lib/constants';
 import { getLessons, getQuestions, getVisitorEnrollments, listFormations, progression } from '@/lib/data/formations';
 import { getVisitorId } from '@/lib/visitor';
@@ -32,19 +33,19 @@ export default async function AcademyPage({ searchParams }: { searchParams: Sear
 
   return (
     <Main>
-      <PageHeader
+      <EntetePilier
+        pilier="academy"
         eyebrow="Pilier 2 · Apprentissages courts et utiles"
         title="Academy"
         intro="Des microleçons accessibles même sur connexion modeste, avec quiz et attestation de suivi. Aucun compte n’est nécessaire : votre progression est gardée sur cet appareil et par votre code personnel."
-      >
-        <Chips
-          items={[
-            { href: '/academy', label: 'Tous les sujets', active: !sujet && !connect },
-            ...sujetsPresents.map(([k, label]) => ({ href: `/academy?sujet=${k}`, label, active: sujet === k })),
-            { href: '/academy?connect=1', label: 'Tivaouane Connect', active: connect },
-          ]}
-        />
-      </PageHeader>
+      />
+      <Chips
+        items={[
+          { href: '/academy', label: 'Tous les sujets', active: !sujet && !connect },
+          ...sujetsPresents.map(([k, label]) => ({ href: `/academy?sujet=${k}`, label, active: sujet === k })),
+          { href: '/academy?connect=1', label: 'Tivaouane Connect', active: connect },
+        ]}
+      />
 
       {vedette && (
         <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">

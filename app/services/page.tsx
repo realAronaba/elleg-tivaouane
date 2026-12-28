@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { ServicesTabs } from '@/components/ServicesTabs';
+import { EntetePilier } from '@/components/Pilier';
 import { Badge, Chips, Empty, Icon, Main } from '@/components/ui';
 import { DOMAINES } from '@/lib/constants';
 import { getService, searchServices } from '@/lib/data/catalog';
@@ -32,13 +33,12 @@ export default async function ServicesPage({ searchParams }: { searchParams: Sea
   return (
     <Main>
       <section className="flex flex-col gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
-        <div className="flex flex-col gap-gutter-xs max-w-2xl">
-          <span className="eyebrow">Pilier 3 · Annuaire fiable sans compte</span>
-          <h1 className="font-display text-display-md-mobile md:text-display-md">Services</h1>
-          <p className="font-body text-body-lg text-light-on-surface-variant">
-            Retrouvez une information pratique ou une démarche à Tivaouane en trois étapes maximum. Aucune transaction officielle n’est simulée ici.
-          </p>
-        </div>
+        <EntetePilier
+          pilier="services"
+          eyebrow="Pilier 3 · Annuaire fiable sans compte"
+          title="Services"
+          intro="Retrouvez une information pratique ou une démarche à Tivaouane en trois étapes maximum. Aucune transaction officielle n’est simulée ici."
+        />
         <ServicesTabs actif="demarches" />
         <ol className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-md grid grid-cols-1 md:grid-cols-3 gap-gutter-sm">
           {['Cherchez en langage simple ou par domaine', 'Vérifiez les pièces, horaires et contacts', 'Présentez-vous au guichet compétent'].map((t, i) => (

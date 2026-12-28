@@ -1,11 +1,11 @@
 ---
-name: "ËLLËG Tivaouane 2035+ — Design System"
+name: "ËLLËG Tivaouane — Design System"
 description: "Système de design civique, chaleureux et accessible pour la plateforme participative et de services ËLLËG à Tivaouane."
 ---
 
 ## Overview
 
-**ËLLËG Tivaouane 2035+** (« Une ville qui écoute. Des talents qui grandissent. Des idées qui deviennent des actions. ») incarne une plateforme citoyenne de proximité, fiable et lisible dès la première visite, même sans compte et sur connexion mobile modeste.
+**ËLLËG Tivaouane** (« Une ville qui écoute. Des talents qui grandissent. Des idées qui deviennent des actions. ») incarne une plateforme citoyenne de proximité, fiable et lisible dès la première visite, même sans compte et sur connexion mobile modeste.
 
 L'identité visuelle associe la sobriété d'un **style éditorial moderne** à la chaleur d'un ancrage local sénégalais : un fond craie doux et lumineux, un sarcelle profond qui inspire la confiance institutionnelle sans froideur administrative, et un safran chaleureux pour signaler l'initiative, l'apprentissage et l'élan collectif.
 

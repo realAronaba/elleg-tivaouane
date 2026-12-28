@@ -39,7 +39,7 @@ export const GROUPES: Record<string, { label: string; statuts: IdeaStatut[] }> =
   'non-retenues': { label: 'Non retenues', statuts: ['non_retenue'] },
 };
 
-export async function listPublicIdeas(opts: { groupe?: string; quartierId?: number }) {
+export async function listPublicIdeas(opts: { groupe?: string; quartierId?: number; limite?: number }) {
   const where = ["i.moderation = 'publiee'"];
   const params: unknown[] = [];
   const g = opts.groupe ? GROUPES[opts.groupe] : undefined;
@@ -51,7 +51,8 @@ export async function listPublicIdeas(opts: { groupe?: string; quartierId?: numb
     params.push(opts.quartierId);
     where.push(`i.quartier_id = $${params.length}`);
   }
-  return query<Idea>(`${SELECT} WHERE ${where.join(' AND ')} ORDER BY i.updated_at DESC`, params);
+  params.push(opts.limite ?? null); // LIMIT NULL = sans limite
+  return query<Idea>(`${SELECT} WHERE ${where.join(' AND ')} ORDER BY i.updated_at DESC LIMIT $${params.length}`, params);
 }
 
 export async function countPublicIdeas(quartierId?: number) {

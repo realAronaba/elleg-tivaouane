@@ -23,29 +23,6 @@ export function Icon({ name, className = '' }: { name: string; className?: strin
   return <span className={`material-symbols-outlined ${className}`} aria-hidden="true">{name}</span>;
 }
 
-export function PageHeader({
-  eyebrow,
-  title,
-  intro,
-  children,
-}: {
-  eyebrow: string;
-  title: string;
-  intro: React.ReactNode;
-  children?: React.ReactNode;
-}) {
-  return (
-    <section className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
-      <div className="flex flex-col gap-gutter-xs max-w-2xl">
-        <span className="eyebrow">{eyebrow}</span>
-        <h1 className="font-display text-display-md-mobile md:text-display-md text-light-on-surface">{title}</h1>
-        <p className="font-body text-body-lg text-light-on-surface-variant">{intro}</p>
-      </div>
-      {children}
-    </section>
-  );
-}
-
 export function Main({ children, narrow = false }: { children: React.ReactNode; narrow?: boolean }) {
   return (
     <main className={`flex-1 ${narrow ? 'max-w-3xl' : 'max-w-7xl'} w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl`}>

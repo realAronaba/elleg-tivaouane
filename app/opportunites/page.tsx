@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { EntetePilier } from '@/components/Pilier';
 import { Badge, Bridge, Chips, Empty, Main } from '@/components/ui';
 import { OPP_PUBLICS, OPP_PUBLIC_COURT, OPP_TYPES } from '@/lib/constants';
 import { countActiveOpportunities, listOpportunities } from '@/lib/data/catalog';
@@ -27,16 +28,14 @@ export default async function OpportunitesPage({ searchParams }: { searchParams:
   return (
     <Main>
       <section className="flex flex-col gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-          <div className="flex flex-col gap-gutter-xs max-w-2xl">
-            <span className="eyebrow">Pilier 4 · Annonces vérifiées &amp; datées</span>
-            <h1 className="font-display text-display-md-mobile md:text-display-md">Opportunités</h1>
-            <p className="font-body text-body-lg text-light-on-surface-variant">
-              Stages, emplois locaux, événements et appels à projets vérifiés à Tivaouane. Les annonces échues sont automatiquement retirées.
-            </p>
-          </div>
-          <span className="font-mono text-mono-sm text-light-on-surface-variant">{counts.total} annonce{counts.total > 1 ? 's' : ''} active{counts.total > 1 ? 's' : ''}</span>
-        </div>
+        <EntetePilier
+          pilier="opportunites"
+          eyebrow="Pilier 4 · Annonces vérifiées & datées"
+          title="Opportunités"
+          intro="Stages, emplois locaux, événements et appels à projets vérifiés à Tivaouane. Les annonces échues sont automatiquement retirées."
+        >
+          <strong className="font-title text-title-lg">{counts.total} annonce{counts.total > 1 ? 's' : ''} active{counts.total > 1 ? 's' : ''}</strong>
+        </EntetePilier>
         <div className="flex flex-wrap items-center justify-between gap-gutter-md">
           <Chips
             items={[

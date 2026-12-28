@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { FicheProCard } from '@/components/FicheProCard';
 import { ServicesTabs } from '@/components/ServicesTabs';
+import { EntetePilier, PILIERS } from '@/components/Pilier';
 import { Chips, Empty, Icon, Main, Notice } from '@/components/ui';
 import { ANNUAIRE_CATEGORIES } from '@/lib/constants';
 import { countAnnuaire, listAnnuaire } from '@/lib/data/annuaire';
@@ -37,18 +38,16 @@ export default async function AnnuairePage({ searchParams }: { searchParams: Sea
   return (
     <Main>
       <section className="flex flex-col gap-gutter-lg pb-gutter-lg border-b border-light-outline-variant">
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
-          <div className="flex flex-col gap-gutter-xs max-w-2xl">
-            <span className="eyebrow">Pilier 3 · Économie locale</span>
-            <h1 className="font-display text-display-md-mobile md:text-display-md">Artisans & commerçants</h1>
-            <p className="font-body text-body-lg text-light-on-surface-variant">
-              Trouvez un artisan, un commerçant ou un prestataire de Tivaouane et contactez-le directement. Les fiches marquées « Vérifié » ont été contrôlées par un référent ËLLËG.
-            </p>
-          </div>
-          <Link href="/services/annuaire/inscrire" className="btn-secondary shrink-0">
+        <EntetePilier
+          pilier="services"
+          eyebrow="Pilier 3 · Économie locale"
+          title="Artisans & commerçants"
+          intro="Trouvez un artisan, un commerçant ou un prestataire de Tivaouane et contactez-le directement. Les fiches marquées « Vérifié » ont été contrôlées par un référent ËLLËG."
+        >
+          <Link href="/services/annuaire/inscrire" className={`btn-grand ${PILIERS.services.bouton}`}>
             <Icon name="add_business" /> Inscrire mon activité
           </Link>
-        </div>
+        </EntetePilier>
         <ServicesTabs actif="annuaire" />
         <dl className="grid grid-cols-2 md:grid-cols-3 gap-gutter-md">
           <div className="panel flex flex-col">

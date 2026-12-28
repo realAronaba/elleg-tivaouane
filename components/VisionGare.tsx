@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 
 /**
- * Vidéo 3D de la gare de Tivaouane en 2035 (section slogan de l'accueil).
+ * Vidéo 3D de la gare de Tivaouane demain (section slogan de l'accueil).
  * Elle ne joue que si l'utilisateur accepte les animations, et se met en pause hors de l'écran ;
  * sinon l'affiche (image fixe) reste visible.
  */

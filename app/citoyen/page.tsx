@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { Chips, Empty, Icon, Main, PageHeader } from '@/components/ui';
+import { EntetePilier, PILIERS } from '@/components/Pilier';
+import { Chips, Empty, Icon, Main } from '@/components/ui';
 import { IdeaStatusBadge } from '@/components/status';
 import { GROUPES, countPublicIdeas, listPublicIdeas } from '@/lib/data/ideas';
 import { getQuartiers } from '@/lib/data/quartiers';
@@ -32,16 +33,17 @@ export default async function CitoyenPage({ searchParams }: { searchParams: Sear
 
   return (
     <Main>
-      <PageHeader
+      <EntetePilier
+        pilier="citoyen"
         eyebrow="Pilier 1 · Participation de proximité"
         title="Citoyen"
         intro="Déposez une idée ou signalez un besoin de quartier. Chaque contribution est modérée, suivie par un statut clair et reçoit une réponse motivée."
       >
-        <Link href="/citoyen/deposer" className="btn-secondary px-gutter-lg shrink-0">
+        <Link href="/citoyen/deposer" className={`btn-grand ${PILIERS.citoyen.bouton}`}>
           <Icon name="add_circle" className="text-title-md" />
           Déposer une idée
         </Link>
-      </PageHeader>
+      </EntetePilier>
 
       <section className="bg-light-surface-container-low border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
         <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
