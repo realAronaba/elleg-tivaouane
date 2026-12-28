@@ -32,10 +32,10 @@ export default async function CapSurDemainPage({ searchParams }: { searchParams:
       </EntetePilier>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/cap-sur-demain.jpg"
-        alt="Illustration d’un Tivaouane durable et accueillant"
+        src="/images/demain-grande-mosquee.jpg"
+        alt="Illustration : demain, une avenue piétonne arborée de Tivaouane mène à la grande mosquée"
         loading="lazy"
-        className="w-full h-64 md:h-96 object-cover rounded-xl bg-light-surface-container"
+        className="w-full aspect-[4/3] md:aspect-[2/1] object-cover object-[50%_12%] rounded-xl bg-light-surface-container"
       />
 
       <section className="flex flex-col gap-gutter-md">

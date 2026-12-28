@@ -241,7 +241,7 @@ export default async function HomePage() {
       <section className="bg-light-inverse-primary text-pilier-nuit">
         <div className="grid grid-cols-1 lg:grid-cols-2">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/cap-sur-demain.jpg" alt="Illustration d’une rue de Tivaouane demain : arbres, façades en terre, toits solaires, vélos et fontaine" loading="lazy" width={1200} height={896} className="w-full h-72 lg:h-full lg:max-h-[820px] object-cover" />
+          <img src="/images/demain-grande-mosquee.jpg" alt="Illustration : demain, une avenue piétonne arborée de Tivaouane mène à la grande mosquée, avec ses trois minarets blancs, ses dômes dorés et ses dômes verts" loading="lazy" width={1600} height={1200} className="w-full aspect-[4/3] lg:aspect-auto lg:h-full lg:max-h-[820px] object-cover" />
           <div className="px-gutter-lg py-section lg:p-20 flex flex-col items-start justify-center gap-gutter-xl max-w-2xl">
             <h2 className="font-display text-titre-section text-balance">Et si Tivaouane, demain…</h2>
             {reflexions.length > 0 && (
