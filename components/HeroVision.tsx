@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Icon } from './ui';
 
 /**
- * Ouverture de l'accueil : survol 3D de la grande mosquée de Tivaouane, en plein écran, avec le slogan.
+ * Ouverture de l'accueil : survol 3D de la grande mosquée de Tivaouane, en plein écran.
  * La vidéo démarre muette. Elle se met en pause hors de l'écran, et ne démarre pas toute seule si
  * l'utilisateur réduit les animations ou économise ses données : l'affiche reste alors visible et le
  * bouton Lecture permet de la lancer.
@@ -86,19 +86,15 @@ export function HeroVision() {
       <div className="hero-vision__voile" aria-hidden="true" />
 
       <div className="hero-vision__contenu">
-        <h1 id="hero-vision-titre" className="hero-vision__titre font-display text-geant">
-          <span><span>Ensemble,</span></span>{' '}
-          <span><span>construisons</span></span>{' '}
-          <span><span>notre ville</span></span>
-        </h1>
-        <div className="hero-vision__bas">
-          <p className="font-body text-body-xl max-w-xl text-pretty">
-            Une ville qui écoute, des talents qui grandissent et des idées qui deviennent des actions.
-          </p>
-          <div className="flex flex-wrap gap-gutter-md">
-            <Link href="/citoyen/deposer" className="btn-grand bg-pilier-citoyen text-pilier-encre">Déposer une idée</Link>
-            <a href="#plateforme" className="btn-grand hero-vision__verre">Trouver un service</a>
-          </div>
+        <p id="hero-vision-titre" className="font-display text-display-lg-mobile md:text-display-lg text-balance max-w-4xl">
+          La ville que nous imaginons, nous la construisons ensemble.
+        </p>
+        <p className="font-body text-body-lg max-w-2xl text-pretty">
+          Une cité spirituelle, verte et connectée. ËLLËG est la plateforme qui relie les habitants, les talents et les idées pour y arriver.
+        </p>
+        <div className="flex flex-wrap gap-gutter-md">
+          <a href="#plateforme" className="btn-secondary px-gutter-lg">Découvrir la plateforme</a>
+          <Link href="/citoyen/deposer" className="btn hero-vision__verre px-gutter-lg">Déposer une idée</Link>
         </div>
       </div>
 

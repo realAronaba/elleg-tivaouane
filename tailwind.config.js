@@ -18,12 +18,6 @@ module.exports = {
         'on-info': '#FFFFFF',
         'info-container': '#E0F2FE',
         'on-info-container': '#0C4A6E',
-        // Couleurs des piliers (voir components/Pilier.tsx) ; Academy et Cap sur Demain reprennent light-primary et light-inverse-primary.
-        'pilier-citoyen': '#FFB866',
-        'pilier-services': '#0B6B5D',
-        'pilier-opportunites': '#8E2F24',
-        'pilier-encre': '#2E1A00',
-        'pilier-nuit': '#00303B',
         'light-primary': '#004352',
         'light-on-primary': '#FFFFFF',
         'light-primary-container': '#0F5C6E',
@@ -119,10 +113,6 @@ module.exports = {
         'mono': ['"IBM Plex Mono"', 'monospace'],
       },
       fontSize: {
-        'geant': ['clamp(46px, 7.2vw, 112px)', { lineHeight: '0.94', letterSpacing: '-0.035em', fontWeight: '800' }],
-        'geant-sm': ['clamp(36px, 5.6vw, 76px)', { lineHeight: '1', letterSpacing: '-0.03em', fontWeight: '800' }],
-        'titre-section': ['clamp(30px, 4.2vw, 56px)', { lineHeight: '1.04', letterSpacing: '-0.025em', fontWeight: '800' }],
-        'body-xl': ['clamp(17px, 1.5vw, 20px)', { lineHeight: '1.5', letterSpacing: '0px', fontWeight: '400' }],
         'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
         'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
         'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '700' }],

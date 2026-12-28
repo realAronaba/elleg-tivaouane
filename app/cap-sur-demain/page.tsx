@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { EntetePilier, PILIERS } from '@/components/Pilier';
 import { Bridge, Chips, Empty, Icon, Main } from '@/components/ui';
 import { ReflectionStatusBadge } from '@/components/status';
 import { REFLECTION_THEMES, REFLECTION_THEME_COURT } from '@/lib/constants';
@@ -18,25 +17,31 @@ export default async function CapSurDemainPage({ searchParams }: { searchParams:
 
   return (
     <Main>
-      <EntetePilier
-        pilier="cap"
-        eyebrow="Réflexions & propositions citoyennes"
-        title="Cap sur Demain : construire le Tivaouane de demain"
-        intro="Un espace ouvert pour partager vos réflexions de fond, débattre des priorités du territoire et formuler des propositions concrètes pour l’avenir de Tivaouane."
-      >
-        <Link href="/cap-sur-demain/partager" className={`btn-grand ${PILIERS.cap.bouton}`}>
-          <Icon name="edit_note" className="text-title-md" />
-          Partager une réflexion
-        </Link>
-        <span className="font-mono text-mono-sm">Consultatif · Restitution publique</span>
-      </EntetePilier>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/images/demain-grande-mosquee.jpg"
-        alt="Illustration : demain, une avenue piétonne arborée de Tivaouane mène à la grande mosquée"
-        loading="lazy"
-        className="w-full aspect-[4/3] md:aspect-[2/1] object-cover object-[50%_12%] rounded-xl bg-light-surface-container"
-      />
+      <section className="bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-lg md:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div className="lg:col-span-7 flex flex-col gap-gutter-md">
+          <span className="eyebrow">Réflexions &amp; propositions citoyennes</span>
+          <h1 className="font-display text-display-md-mobile md:text-display-md text-balance">Cap sur Demain : construire le Tivaouane de demain</h1>
+          <p className="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            Un espace ouvert pour partager vos réflexions de fond, débattre des priorités du territoire et formuler des propositions concrètes pour l’avenir de Tivaouane.
+          </p>
+          <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+            <Link href="/cap-sur-demain/partager" className="btn-secondary px-gutter-lg">
+              <Icon name="edit_note" className="text-title-md" />
+              Partager une réflexion
+            </Link>
+            <span className="font-mono text-mono-sm text-light-on-surface-variant">Consultatif · Restitution publique</span>
+          </div>
+        </div>
+        <div className="lg:col-span-5">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/demain-grande-mosquee.jpg"
+            alt="Illustration : demain, une avenue piétonne arborée de Tivaouane mène à la grande mosquée"
+            loading="lazy"
+            className="w-full aspect-[4/3] object-cover rounded-lg border border-light-outline-variant bg-light-surface-container"
+          />
+        </div>
+      </section>
 
       <section className="flex flex-col gap-gutter-md">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
